@@ -8,6 +8,20 @@ The guides and cases are for architects and the people who work with them. They 
 want the technical side are sent to [meta.linked.archi](https://meta.linked.archi/) and
 [pub.linked.archi](https://pub.linked.archi/), from the closing section "Go deeper".
 
+## The home page
+
+It leads to the guides and cases first. It names three levels by what a reader should know already:
+
+| Level | Leads to | What the page says |
+|---|---|---|
+| New to the subject | the guides | No technical knowledge needed. |
+| Experienced architect | the cases | No technical knowledge needed. |
+| Technical | meta.linked.archi | You should know some RDF, OWL and SHACL. Contains code. |
+
+- The main buttons lead to a guide or a case.
+- A link to meta.linked.archi stands in an element with the attribute `data-level="technical"`. That element says
+  "technical" in words, because a colour or a symbol alone is easy to miss. The page on trademarks is the exception.
+
 ## A guide
 
 - **Starts from a question an architect has**, and answers it before it explains anything else.
@@ -32,7 +46,7 @@ want the technical side are sent to [meta.linked.archi](https://meta.linked.arch
 - A picture is a real output of the tools, or its caption says that it is a sketch.
 - Counts, names and results are taken from the published model or definition, not from memory.
 - The definitions of ArchiMate and TOGAF belong to The Open Group. Link to them. Don't rephrase them.
-- A guide or case that names ArchiMate or TOGAF says that it is a registered trademark of The Open Group. The home page
+- A page that names ArchiMate or TOGAF says that it is a registered trademark of The Open Group. The home page also
   links to the full statement.
 - Use invented companies and people only, and the reserved domains (`example.org`, `example.com`).
 
