@@ -42,7 +42,7 @@
 
 <style>
 :root{
-  --navy:#101F2E; --ink:#1B2C3D; --slate:#6E839C; --muted:#8A9BAE;
+  --navy:#101F2E; --ink:#1B2C3D; --soft:#42586E; --slate:#6E839C; --muted:#8A9BAE;
   --teal:#1F7E94; --teal-dk:#155060; --teal-lt:#2A93AB;
   --lg-teal:#00baa3; --lg-coral:#d55342; --lg-gold:#efc945;
   --bg:#FFFFFF; --bg-2:#F5F7FB; --bg-3:#EEF1F7;
@@ -78,6 +78,18 @@ header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.88);
 .nav-links a{color:var(--ink); font-weight:600; font-size:14.5px}
 .nav-cta{background:var(--teal); color:#fff !important; padding:9px 16px; border-radius:9px; font-size:14px}
 .nav-cta:hover{background:var(--teal-dk); text-decoration:none}
+.more{position:relative}
+.more summary{display:flex; align-items:center; gap:8px; cursor:pointer; list-style:none;
+  color:var(--ink); font-weight:600; font-size:14.5px}
+.more summary::-webkit-details-marker{display:none}
+.more summary:focus-visible{border-radius:4px; outline-offset:5px}
+.more summary::after{content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0;
+  transform:translateY(-2px) rotate(45deg)}
+.more[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.more div{position:absolute; top:calc(100% + 16px); right:-20px; width:286px; padding:16px 20px 12px;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-lg)}
+.more p{margin:0 0 8px; padding-bottom:12px; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.45; color:var(--soft)}
+.more div a{display:block; padding:6px 0}
 .burger{display:none; margin-left:auto; background:none; border:1px solid var(--line);
   border-radius:8px; padding:7px 10px; cursor:pointer; font-size:17px}
 
@@ -99,7 +111,13 @@ h1 .accent{color:var(--teal)}
 .btn-primary:hover{background:var(--teal-dk); text-decoration:none}
 .btn-ghost{background:#fff; color:var(--navy); border:1px solid var(--line); box-shadow:var(--shadow)}
 .btn-ghost:hover{border-color:var(--teal); color:var(--teal); text-decoration:none}
-.cta-note{margin:18px 0 0; font-size:.95rem; color:var(--slate)}
+.door{flex:1 1 240px; padding:15px 18px 16px; border-radius:12px; font-size:14px; line-height:1.45}
+.door b{display:flex; justify-content:space-between; gap:10px; margin-bottom:3px; font-size:16px}
+.door b::after{content:"→"; content:"→" / ""}
+.btn-ghost.door{color:var(--soft)}
+.btn-ghost.door b{color:var(--navy)}
+.btn-ghost.door:hover b{color:var(--teal)}
+.cta-note{margin:18px 0 0; font-size:.95rem; color:var(--soft)}
 .cta-note a{font-weight:600}
 .hero-art svg{width:100%; height:auto; display:block}
 
@@ -123,6 +141,30 @@ section.alt{background:var(--bg-2); border-block:1px solid var(--line)}
   padding:3px 9px; border-radius:20px; margin-bottom:12px}
 .card code{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--teal-dk);
   background:rgba(31,126,148,.08); padding:2px 6px; border-radius:5px}
+
+/* the three levels: how much a page expects its reader to know */
+#start{padding-bottom:24px}
+#start .sec-head p{color:var(--soft)}
+.path{display:flex; flex-direction:column; align-items:flex-start}
+.path[data-level="new"]{--accent:var(--lg-teal); border-color:var(--lg-teal)}
+.path[data-level="technical"]{--accent:var(--navy)}
+.level{display:inline-flex; align-items:center; gap:9px; padding:7px 14px 7px 12px; border-radius:20px;
+  font-size:13.5px; font-weight:700; line-height:1.3; color:var(--teal-dk); background:rgba(31,126,148,.11)}
+[data-level="technical"] .level{color:#fff; background:var(--navy)}
+.bars{display:flex; align-items:flex-end; gap:3px}
+.bars i{width:5px; height:6px; border:1.5px solid currentColor; border-radius:1.5px}
+.bars i:nth-child(2){height:10px}
+.bars i:nth-child(3){height:14px}
+[data-level="new"] .bars i:nth-child(-n+1), [data-level="experienced"] .bars i:nth-child(-n+2),
+[data-level="technical"] .bars i{background:currentColor}
+.path h3{margin-top:18px; font-size:1.4rem}
+.path p{color:var(--soft)}
+.path .needs{margin-top:12px; font-weight:600; color:var(--ink)}
+.path ul{align-self:stretch; list-style:none; margin:18px 0 24px; padding:0}
+.path li{border-top:1px solid var(--line)}
+.path li a{display:block; padding:9px 0; font-size:14.5px; font-weight:600; line-height:1.45}
+.path .btn{margin-top:auto}
+.path .btn-primary{border:1px solid transparent}
 
 /* prose two-col */
 .prose{display:grid; grid-template-columns:1fr 1fr; gap:44px}
@@ -151,11 +193,16 @@ section.alt{background:var(--bg-2); border-block:1px solid var(--line)}
 /* cta band */
 .band{text-align:center; max-width:720px; margin:0 auto}
 .band h2{font-size:clamp(1.5rem,2.5vw,2rem)}
-.band p{color:var(--slate); margin:16px 0 30px}
+.band p{color:var(--soft); margin:16px 0 30px}
+.band .cta-note{margin:28px 0 0}
+.band .cta-note a{color:var(--teal-dk)}
+.band .level{margin-right:6px}
 
 footer{background:var(--navy); color:#9FB2C6; padding:56px 0 34px; font-size:14.5px}
 footer a{color:#CFE0EC}
-.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:34px}
+.foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1.6fr 1fr; gap:34px}
+.foot-grid .two{columns:2; column-gap:24px}
+.foot-grid .two li{break-inside:avoid}
 footer h4{font-family:'Sora',sans-serif; color:#fff; font-size:13px; letter-spacing:.12em;
   text-transform:uppercase; margin:0 0 14px}
 footer ul{list-style:none; margin:0; padding:0}
@@ -165,6 +212,7 @@ footer li{margin-bottom:9px}
 .foot-brand svg{width:28px; height:28px}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.12); margin-top:38px; padding-top:22px;
   display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:#7D93A8}
+.marks{margin:14px 0 0; font-size:13px; color:#7D93A8}
 
 @media (max-width:960px){
   .hero-in{grid-template-columns:1fr; gap:38px; padding:56px 24px 64px}
@@ -172,12 +220,22 @@ footer li{margin-bottom:9px}
   .g3,.g2,.prose{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
   .nav-links{display:none; position:absolute; top:66px; left:0; right:0; background:#fff;
-    flex-direction:column; align-items:flex-start; gap:0; padding:10px 24px 18px; border-bottom:1px solid var(--line)}
+    flex-direction:column; align-items:flex-start; gap:0; padding:10px 24px 18px; border-bottom:1px solid var(--line);
+    max-height:calc(100vh - 66px); max-height:calc(100dvh - 66px); overflow-y:auto}
   .nav-links.open{display:flex}
-  .nav-links a{padding:11px 0; width:100%}
+  .nav-links a, .more summary{padding:11px 0; width:100%}
+  .nav-links .nav-cta{margin-top:10px; padding:12px 16px; text-align:center}
+  .more{width:100%}
+  .more div{position:static; width:auto; margin:2px 0 8px; padding:2px 0 2px 16px; border:0; border-left:3px solid var(--navy);
+    border-radius:0; box-shadow:none}
   .burger{display:block}
   section{padding:62px 0}
   .conv{padding:32px 24px}
+}
+@media (max-width:600px){
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+  .foot-grid ul, .foot-grid .two{columns:140px 2; column-gap:24px}
+  .foot-grid li{break-inside:avoid}
 }
 @media (prefers-reduced-motion:no-preference){
   .card{transition:transform .18s ease, box-shadow .18s ease}
@@ -195,13 +253,20 @@ footer li{margin-bottom:9px}
     <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('navlinks');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
     <nav class="nav-links" id="navlinks">
       <a href="/learn/">For architects</a>
-      <a href="https://meta.linked.archi/">Ontologies</a>
-      <a href="https://meta.linked.archi/docs/guide/">Guide</a>
-      <a href="https://meta.linked.archi/docs/practice/">Practice</a>
-      <a href="https://meta.linked.archi/docs/tools/">Tools</a>
       <a href="https://app.linked.archi/la-gram/">la-gram</a>
-      <a href="https://meta.linked.archi/docs/demos/playground.html">Playground</a>
-      <a class="nav-cta" href="https://meta.linked.archi/docs/guide/quick-start/">Quick Start</a>
+      <details class="more" data-level="technical">
+        <summary>Technical</summary>
+        <div>
+          <p>For work with RDF, OWL and SHACL. Contains code.</p>
+          <a href="https://meta.linked.archi/">Ontologies</a>
+          <a href="https://meta.linked.archi/docs/guide/">Guide</a>
+          <a href="https://meta.linked.archi/docs/practice/">Practice</a>
+          <a href="https://meta.linked.archi/docs/tools/">Tools</a>
+          <a href="https://meta.linked.archi/docs/demos/playground.html">Playground</a>
+          <a href="https://meta.linked.archi/docs/guide/quick-start/">Quick Start: build a metamodel</a>
+        </div>
+      </details>
+      <a class="nav-cta" href="/learn/architects/getting-started.html">Get started</a>
     </nav>
   </div>
 </header>
@@ -213,19 +278,20 @@ footer li{margin-bottom:9px}
       <h1>Enterprise Architecture as a <span class="accent">Queryable Knowledge Graph</span></h1>
       <p class="sub">Turning distributed architecture sources into reusable knowledge, enabling
         ontology-guided conversational analysis.</p>
+      <div class="cta">
+        <a class="btn-primary door" href="/learn/architects/getting-started.html"><b>Get started</b>
+          A five-minute example. No technical knowledge needed.</a>
+        <a class="btn-ghost door" data-level="technical" href="https://meta.linked.archi/docs/"><b>Technical documentation</b>
+          For work with RDF, OWL and SHACL. Contains code.</a>
+      </div>
+      <p class="cta-note">Or browse the <a href="/learn/">guides</a>, or open
+        <a href="https://app.linked.archi/la-gram/">la-gram</a>, the modelling tool, in your browser.</p>
       <ul class="mech">
         <li>OWL — formalises meaning</li>
         <li>SKOS — structures vocabulary</li>
         <li>SHACL — enforces governance</li>
         <li>SPARQL / MCP — answers questions</li>
       </ul>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://meta.linked.archi/">Explore the Ontologies</a>
-        <a class="btn btn-ghost" href="https://meta.linked.archi/docs/guide/">Read the Guide</a>
-        <a class="btn btn-ghost" href="https://app.linked.archi/la-gram/">Open la-gram</a>
-      </div>
-      <p class="cta-note">Already have models in other tools? The
-        <a href="https://meta.linked.archi/docs/tools/converters/">Converters</a> turn them into RDF.</p>
     </div>
     <div class="hero-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900"  role="img" aria-label="Linked.Archi connects modelling languages and tools into one architecture knowledge graph">
 <defs>
@@ -250,6 +316,60 @@ footer li{margin-bottom:9px}
 </svg></div>
   </div>
 </div>
+
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Guides &amp; Documentation</p>
+      <h2>Start at your level</h2>
+      <p>The guides and case studies are written for architects and contain no code. The documentation is for
+         people who work with ontologies, validation rules and queries.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card path" data-level="new">
+        <span class="level"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>New to the subject</span>
+        <h3>Guides</h3>
+        <p>ArchiMate, TOGAF, business capabilities and impact analysis. Each guide explains its subject with one small example.</p>
+        <p class="needs">No technical knowledge needed.</p>
+        <ul>
+          <li><a href="/learn/what-is-linked-archi.html">What is Linked.Archi?</a></li>
+          <li><a href="/learn/archimate.html">What is ArchiMate?</a></li>
+          <li><a href="/learn/togaf-records.html">What does an architect record in TOGAF?</a></li>
+          <li><a href="/learn/business-capability.html">What is a business capability?</a></li>
+          <li><a href="/learn/impact-analysis.html">How to perform an impact analysis</a></li>
+        </ul>
+        <a class="btn btn-primary" href="/learn/">Browse the guides</a>
+      </article>
+      <article class="card path" data-level="experienced">
+        <span class="level"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Experienced architect</span>
+        <h3>Case studies</h3>
+        <p>Each case starts from a decision, such as a retirement or an API change, and shows how to check the evidence first.</p>
+        <p class="needs">No technical knowledge needed.</p>
+        <ul>
+          <li><a href="/learn/architects/application-retirement.html">How to find dependencies before retiring an application</a></li>
+          <li><a href="/learn/architects/api-change.html">What will break if we change this API?</a></li>
+          <li><a href="/learn/architects/ai-advice.html">How to check AI-generated architecture advice</a></li>
+          <li><a href="/learn/architects/architecture-value.html">How to demonstrate the value of enterprise architecture</a></li>
+        </ul>
+        <a class="btn btn-ghost" href="/learn/architects/index.html#articles">Browse the case studies</a>
+      </article>
+      <article class="card path" data-level="technical">
+        <span class="level"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Technical</span>
+        <h3>Documentation</h3>
+        <p>For people who build or extend a metamodel, write models as RDF, or validate and query them.</p>
+        <p class="needs">You should know some RDF, OWL and SHACL. Contains code.</p>
+        <ul>
+          <li><a href="https://meta.linked.archi/">Ontologies</a></li>
+          <li><a href="https://meta.linked.archi/docs/guide/">Guide</a></li>
+          <li><a href="https://meta.linked.archi/docs/practice/">Practice</a></li>
+          <li><a href="https://meta.linked.archi/docs/tools/converters/">Converters for models from other tools</a></li>
+          <li><a href="https://meta.linked.archi/docs/guide/quick-start/">Quick Start: build a metamodel</a></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://meta.linked.archi/docs/">Read the documentation</a>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -395,12 +515,15 @@ footer li{margin-bottom:9px}
 <section class="alt">
   <div class="wrap band">
     <h2>Leverage linked data to support decision-making in your organisation</h2>
-    <p>Open source and standards-based. Start with the guide, explore the ontology index, or get
+    <p>Open source and standards-based. Start with a five-minute example, browse the guides, or get
        in touch about applying it in your estate.</p>
     <div class="cta" style="justify-content:center">
-      <a class="btn btn-primary" href="https://meta.linked.archi/docs/guide/quick-start/">Quick Start</a>
-      <a class="btn btn-ghost" href="mailto:info@linked.archi">Contact Us</a>
+      <a class="btn btn-primary" href="/learn/architects/getting-started.html">Get started</a>
+      <a class="btn btn-ghost" href="/learn/">Browse the guides</a>
+      <a class="btn btn-ghost" href="mailto:info@linked.archi">Contact us</a>
     </div>
+    <p class="cta-note" data-level="technical"><span class="level"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Technical</span>
+      The <a href="https://meta.linked.archi/docs/guide/quick-start/">Quick Start</a> builds a metamodel of your own with OWL and SHACL.</p>
   </div>
 </section>
 
@@ -413,19 +536,23 @@ footer li{margin-bottom:9px}
           distributed architecture sources into reusable knowledge.</p>
       </div>
       <div>
-        <h4>Documentation</h4>
+        <h4>For architects</h4>
         <ul>
-          <li><a href="https://meta.linked.archi/docs/guide/what-is-linked-archi/">What is Linked.Archi?</a></li>
+          <li><a href="/learn/what-is-linked-archi.html">What is Linked.Archi?</a></li>
+          <li><a href="/learn/architects/getting-started.html">Get started</a></li>
+          <li><a href="/learn/">Guides</a></li>
+          <li><a href="/learn/architects/index.html#articles">Case studies</a></li>
+          <li><a href="https://app.linked.archi/la-gram/">la-gram Modeller</a></li>
+        </ul>
+      </div>
+      <div data-level="technical">
+        <h4>Technical · contains code</h4>
+        <ul class="two">
+          <li><a href="https://meta.linked.archi/docs/guide/what-is-linked-archi/">Introduction</a></li>
           <li><a href="https://meta.linked.archi/docs/guide/">Guide</a></li>
           <li><a href="https://meta.linked.archi/docs/practice/">Practice</a></li>
           <li><a href="https://meta.linked.archi/docs/guide/use-cases/">Use Cases</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Build</h4>
-        <ul>
           <li><a href="https://meta.linked.archi/">Ontology Index</a></li>
-          <li><a href="https://app.linked.archi/la-gram/">la-gram Modeller</a></li>
           <li><a href="https://meta.linked.archi/docs/tools/converters/">Converters</a></li>
           <li><a href="https://meta.linked.archi/docs/tools/apm/">Agent Skills (APM)</a></li>
           <li><a href="https://meta.linked.archi/docs/demos/playground.html">Playground</a></li>
@@ -445,8 +572,18 @@ footer li{margin-bottom:9px}
       <span>© <span id="yr">2026</span> Linked.Archi — open source, standards-based.</span>
       <span>Built on W3C OWL · SKOS · SHACL · SPARQL</span>
     </div>
+    <p class="marks">ArchiMate is a registered trademark of The Open Group. TOGAF is a registered trademark of The Open Group.</p>
   </div>
 </footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// The menu "Technical" closes with Escape. On a wide screen it lies over the page, so it also closes when the reader clicks
+// or tabs to another part. On a phone it stays open: closing it would move the entries below while they are being tapped.
+var more=document.querySelector('.more'), wide=matchMedia('(min-width:961px)');
+['click','focusin'].forEach(function(type){document.addEventListener(type,function(e){
+  if(wide.matches && !more.contains(e.target)) more.open=false;
+})});
+more.addEventListener('keydown',function(e){if(e.key==='Escape'){more.open=false;more.querySelector('summary').focus()}});
+</script>
 </body>
 </html>

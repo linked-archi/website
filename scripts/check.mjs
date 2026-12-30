@@ -61,18 +61,33 @@ for (const page of pages) {
   if (count(html, /<h1\b/g) !== 1) fault(page, "needs one main heading.");
   if (html.includes("noindex")) fault(page, "is hidden from search engines.");
   if (/(?:href|src)="[^"?]*\.ttl"/.test(html)) fault(page, "offers a model file as a download. Open it in la-gram instead.");
-  if (!page.startsWith(learn)) continue;
-  if (/<(?:link|script)\b[^>]*(?:href|src)="[^":?]+\.(?:css|js)"/.test(html)) fault(page, "loads a style sheet or script without a version.");
   for (const mark of ["ArchiMate", "TOGAF"]) {
     if (words.includes(mark) && !words.includes(mark + " is a registered trademark of The Open Group.")) {
       fault(page, "needs the trademark sentence for " + mark + ".");
     }
   }
+  if (!page.startsWith(learn)) continue;
+  if (/<(?:link|script)\b[^>]*(?:href|src)="[^":?]+\.(?:css|js)"/.test(html)) fault(page, "loads a style sheet or script without a version.");
   const address = home + path.relative(root, page).replace(/(^|\/)index\.html$/, "$1");
   for (const tag of ['<link rel="canonical" href="' + address + '">', '<meta property="og:url" content="' + address + '">',
     '<meta property="og:title" content="', '<meta property="og:description" content="', '<meta property="og:image" content="']) {
     if (html.split(tag).length !== 2) fault(page, "needs one " + tag);
   }
+}
+
+// The home page leads to the guides and cases first. A link to the technical site has to stand in an element that is
+// marked as technical and says so in words. The page on trademarks is for everybody.
+const start = path.join(root, "index.html");
+const technicalPart = /<(a|article|details|div|p)\b[^>]*\bdata-level="technical"[^>]*>[\s\S]*?<\/\1>/g;
+for (const [part] of read(start).matchAll(technicalPart)) {
+  if (!/technical/i.test(part.replace(/<[^>]+>/g, " "))) fault(start, "has a technical part that does not say so.");
+}
+const forEverybody = read(start).replace(technicalPart, "").replace('href="https://meta.linked.archi/docs/TRADEMARKS/"', "");
+for (const [, href] of forEverybody.matchAll(/href="(https:\/\/meta\.linked\.archi\/[^"]*)"/g)) {
+  fault(start, "leads to " + href + " from a part that is not marked as technical.");
+}
+for (const [, href] of read(start).matchAll(/<a class="[^"]*(?:btn-primary|nav-cta)[^"]*"[^>]*href="([^"]+)"/g)) {
+  if (!href.startsWith("/learn/")) fault(start, "has a main button that leads to no guide or case: " + href);
 }
 
 // Words that an architect should not have to know. They may stand in the closing section "Go deeper".
