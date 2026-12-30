@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to identify gaps in your architecture repository · Linked.Archi</title>
+  <meta name="description" content="Follow an arrivals list through a tour operator’s records and see how to track down a missing service owner.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · Data quality</p>
+    <h1>How to identify gaps in your architecture repository</h1>
+    <p class="lede">An architecture repository is a collection of records about systems and how they fit together. Compare a process with the service register in Linked.Archi to find a missing link behind a passenger list.</p>
+    <p class="byline">28 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Open the destination process</summary>
+    <p>Find Receive arrival manifest in the diagram. Compare its service with the two registered links in the example below.</p>
+    <a href="https://linked-archi.github.io/rdf2docs/vio/bpmn/deliver-destination-services/view/Diagram_deliver-destination-services/index.html" target="_blank" rel="noopener">Open the destination process ↗</a>
+  </details>
+  <p>Imagine the destination team has to arrange a coach for an early flight. Someone needs to know how many people to expect. The arrivals list usually turns up overnight. A colleague asks whether changing the way bookings reach the resort will affect the morning transfer.</p>
+  <p>You could start by looking for applications with an empty owner field. That would miss the problem in this example. The service behind the arrivals list has no entry in the shared register. There is no row to inspect.</p>
+
+  <h2>Start with the task that needs the information</h2>
+  <p>At VIO Group, a fictional tour operator, Destination Operations owns a process called <a href="https://linked-archi.github.io/rdf2docs/vio/bpmn/deliver-destination-services/view/Diagram_deliver-destination-services/index.html">Deliver Destination Services</a>. The first task is to receive the arrival manifest, the list of passengers due to arrive. The process identifies the service behind each task.</p>
+  <figure class="arrivals">
+    <ol aria-label="Process tasks and their supporting services">
+      <li><b>Receive arrival manifest</b><span>Legacy arrivals feed</span><strong>No register entry</strong></li>
+      <li><b>Arrange transfer</b><span>Excursion Booking Service</span><strong>Destination Services Team</strong></li>
+      <li><b>Sell excursion</b><span>Excursion Booking Service</span><strong>Destination Services Team</strong></li>
+    </ol>
+    <figcaption>Sketch of the three tasks in VIO’s process, in order. Each shows the service named in the process and the owner found in the shared register.</figcaption>
+  </figure>
+  <p>Linked.Archi lets us follow the service references from the process into the register. The last two lead to the same service and team. The first stops at the name <em>legacy-arrivals-feed</em>. VIO has already flagged it for investigation. The records give us no grounds to assign it to the team that arranges transfers.</p>
+
+  <h2>Follow the last delivery backwards</h2>
+  <p>Start with the people who receive the list. Ask them to show when the last one arrived and which system delivered it. You need the delivery record. The passengers’ names can stay out of the review.</p>
+  <ol>
+    <li><strong>If the feed has another name,</strong> ask the sending team to confirm the match. Link the task to the existing entry and keep the old name so colleagues can still find it.</li>
+    <li><strong>If it is a separate service,</strong> record who supplies it, who relies on it and the evidence for the match. Ask the owner to check the entry.</li>
+    <li><strong>If the delivery has changed,</strong> trace the replacement with the recipient. Update the process and record when the old route stopped.</li>
+  </ol>
+
+  <h2>Would you close this gap?</h2>
+  <p>A colleague finds a proposal to send booking updates to destination services as they happen. Can you remove the old reference from the process?</p>
+  <details>
+    <summary>Compare your answer with the decision record</summary>
+    <p>VIO’s decision record ADR-0009 still says <strong>Proposed</strong>. Ask Destination Operations to demonstrate how it produced the latest arrivals list. Keep the question open until the team can trace the delivery to its source.</p>
+  </details>
+  <p>Try this with one process in your own organization. Compare each service it names with the register, then trace one unmatched name with a recipient. Repeat the check after the correction. Can the next architect now find the right person to call?</p>
+  <div class="after">
+    <a class="button" href="worksheet.html">Record an open dependency →</a>
+    <a class="textlink" href="ai-advice.html">Next · Check an AI recommendation →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

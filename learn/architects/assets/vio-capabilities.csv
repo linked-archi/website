@@ -1,0 +1,26 @@
+Business capability,Application,Portfolio stage,Link in architecture model,Link in application portfolio,All recorded applications for this capability in phase-out,Source
+Booking Management,Benelux Reservation System,Phase-out,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Booking Management,Booking Orchestrator,Phase-in,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Booking Management,Nordic Booking System,Phase-out,No,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Booking Management,Reservation Platform,Phase-out,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Charter Seat Allocation,Benelux Reservation System,Phase-out,Yes,Yes,Yes,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Charter Seat Allocation,Nordic Booking System,Phase-out,No,Yes,Yes,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Customer Data Management,Customer Profile Service,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Customer Service,Agent Desktop,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Customer Service,Customer Notification Service,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Data and Analytics,Data Lakehouse,Phase-in,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Destination Services,Destination Services Platform,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Financial Management,Finance Ledger,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Inventory Management,Flight Inventory Connector,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Inventory Management,Inventory Hub,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Package Assembly,Dynamic Packaging Engine,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Package Assembly,Reservation Platform,Phase-out,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Payment Handling,Payment Gateway,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Pricing and Yield,Pricing Engine,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Product Contracting,Contracting System,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Product Contracting,Inventory Hub,Active,No,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Travel Distribution,Agent Desktop,Active,Yes,No,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Travel Distribution,Nordic Booking System,Phase-out,No,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Travel Distribution,Reservation Platform,Phase-out,No,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Travel Distribution,Trade Partner Portal,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+Travel Distribution,Web Shop,Active,Yes,Yes,No,Adapted from Linked.Archi VIO Group · CC BY-SA 4.0 · https://github.com/linked-archi/sample-models/tree/main/integrated/vio

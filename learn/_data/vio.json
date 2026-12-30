@@ -1,0 +1,84 @@
+{
+  "pricing": {
+    "headers": [
+      "Application",
+      "Team"
+    ],
+    "rows": [
+      [
+        "Dynamic Packaging Engine",
+        "Booking Domain Team"
+      ],
+      [
+        "Reservation Platform",
+        "Reservations Core Team"
+      ],
+      [
+        "Web Shop",
+        "Digital Channels Team"
+      ]
+    ],
+    "url": "https://linked-archi.github.io/rdf2docs/vio/sparql.html#query=BASE%20%3Chttps%3A%2F%2Flinked.archi%2Fexamples%2Fvio%2F%3E%0APREFIX%20v%3A%20%3Conto%23%3E%0APREFIX%20s%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%28STR%28%3Fa%29%20AS%20%3FApplication%29%20%28STR%28%3Ft%29%20AS%20%3FTeam%29%0AWHERE%20%7B%0A%20%20GRAPH%20%3Cgraph%2Fprojected%2Farchimate%3E%20%7B%0A%20%20%20%20%3Fapp%20v%3AusesService%20%3Cid%2Fapplication-service%2Fpricing-service%3E%20.%0A%20%20%7D%0A%20%20GRAPH%20%3Cgraph%2Fprojected%2Fbackstage%3E%20%7B%20%3Fapp%20v%3AownedBy%20%3Fteam%20%7D%0A%20%20GRAPH%20%3Cidentity%2Fgraph%2Fids%3E%20%7B%0A%20%20%20%20%3Fapp%20s%3AprefLabel%20%3Fa%20.%20%3Fteam%20s%3AprefLabel%20%3Ft%20.%0A%20%20%7D%0A%7D%0AORDER%20BY%20%3FApplication"
+  },
+  "inventory": {
+    "headers": [
+      "Application",
+      "Team"
+    ],
+    "rows": [
+      [
+        "Dynamic Packaging Engine",
+        "Booking Domain Team"
+      ],
+      [
+        "Flight Inventory Connector",
+        "Inventory and Contracting Team"
+      ],
+      [
+        "Inventory Hub",
+        "Inventory and Contracting Team"
+      ],
+      [
+        "Pricing Engine",
+        "Revenue Management Team"
+      ]
+    ],
+    "url": "https://linked-archi.github.io/rdf2docs/vio/sparql.html#query=BASE%20%3Chttps%3A%2F%2Flinked.archi%2Fexamples%2Fvio%2F%3E%0APREFIX%20v%3A%20%3Conto%23%3E%0APREFIX%20s%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20DISTINCT%20%28STR%28%3Fa%29%20AS%20%3FApplication%29%20%28STR%28%3Ft%29%20AS%20%3FTeam%29%0AWHERE%20%7B%0A%20%20GRAPH%20%3Cgraph%2Fprojected%2Farchimate%3E%20%7B%0A%20%20%20%20%3Cid%2Fapplication-component%2Fdynamic-packaging-engine%3E%20v%3AusesService%20%3Fservice%20.%0A%20%20%20%20%3Fsupplier%20v%3AprovidesService%20%3Fservice%20.%0A%20%20%7D%0A%20%20VALUES%20%3Frole%20%7B%20%22package%22%20%22supplier%22%20%7D%0A%20%20BIND%28IF%28%3Frole%20%3D%20%22package%22%2C%20%3Cid%2Fapplication-component%2Fdynamic-packaging-engine%3E%2C%20%3Fsupplier%29%20AS%20%3Fapp%29%0A%20%20GRAPH%20%3Cgraph%2Fprojected%2Fbackstage%3E%20%7B%20%3Fapp%20v%3AownedBy%20%3Fteam%20%7D%0A%20%20GRAPH%20%3Cidentity%2Fgraph%2Fids%3E%20%7B%0A%20%20%20%20%3Fapp%20s%3AprefLabel%20%3Fa%20.%20%3Fteam%20s%3AprefLabel%20%3Ft%20.%0A%20%20%7D%0A%7D%0AORDER%20BY%20%3FApplication"
+  },
+  "support": {
+    "headers": [
+      "Capability",
+      "Source"
+    ],
+    "rows": [
+      [
+        "Inventory Management",
+        "ArchiMate"
+      ],
+      [
+        "Inventory Management",
+        "LeanIX"
+      ],
+      [
+        "Product Contracting",
+        "LeanIX"
+      ]
+    ],
+    "url": "https://linked-archi.github.io/rdf2docs/vio/sparql.html#query=BASE%20%3Chttps%3A%2F%2Flinked.archi%2Fexamples%2Fvio%2F%3E%0APREFIX%20v%3A%20%3Conto%23%3E%0APREFIX%20s%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%28STR%28%3Fa%29%20AS%20%3FCapability%29%20%3FSource%0AWHERE%20%7B%0A%20%20VALUES%20%28%3Fg%20%3FSource%29%20%7B%0A%20%20%20%20%28%3Cgraph%2Fprojected%2Farchimate%3E%20%22ArchiMate%22%29%0A%20%20%20%20%28%3Cgraph%2Fprojected%2Fleanix%3E%20%22LeanIX%22%29%0A%20%20%7D%0A%20%20GRAPH%20%3Fg%20%7B%0A%20%20%20%20%3Cid%2Fapplication-component%2Finventory-hub%3E%20v%3AsupportsCapability%20%3Fcap%20.%0A%20%20%7D%0A%20%20GRAPH%20%3Cidentity%2Fgraph%2Fids%3E%20%7B%20%3Fcap%20s%3AprefLabel%20%3Fa%20%7D%0A%7D%0AORDER%20BY%20%3FCapability%20%3FSource"
+  },
+  "capability": {
+    "headers": [
+      "Capability",
+      "Application",
+      "Team"
+    ],
+    "rows": [
+      [
+        "Pricing and Yield",
+        "Pricing Engine",
+        "Revenue Management Team"
+      ]
+    ],
+    "url": "https://linked-archi.github.io/rdf2docs/vio/sparql.html#query=BASE%20%3Chttps%3A%2F%2Flinked.archi%2Fexamples%2Fvio%2F%3E%0APREFIX%20v%3A%20%3Conto%23%3E%0APREFIX%20s%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%28STR%28%3Fc%29%20AS%20%3FCapability%29%20%28STR%28%3Fa%29%20AS%20%3FApplication%29%20%28STR%28%3Ft%29%20AS%20%3FTeam%29%0AWHERE%20%7B%0A%20%20GRAPH%20%3Cgraph%2Fprojected%2Farchimate%3E%20%7B%0A%20%20%20%20%3Fapp%20v%3AsupportsCapability%20%3Cid%2Fcapability%2Fpricing-and-yield%3E%20.%0A%20%20%7D%0A%20%20GRAPH%20%3Cgraph%2Fprojected%2Fbackstage%3E%20%7B%20%3Fapp%20v%3AownedBy%20%3Fteam%20%7D%0A%20%20GRAPH%20%3Cidentity%2Fgraph%2Fids%3E%20%7B%0A%20%20%20%20%3Cid%2Fcapability%2Fpricing-and-yield%3E%20s%3AprefLabel%20%3Fc%20.%0A%20%20%20%20%3Fapp%20s%3AprefLabel%20%3Fa%20.%20%3Fteam%20s%3AprefLabel%20%3Ft%20.%0A%20%20%7D%0A%7D%0AORDER%20BY%20%3FApplication"
+  }
+}

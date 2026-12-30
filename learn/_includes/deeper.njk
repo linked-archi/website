@@ -1,0 +1,20 @@
+<section class="deeper" id="deeper" aria-labelledby="deeper-title">
+  <h2 id="deeper-title">Go deeper</h2>
+  <p>{{ deeper.text | inline | safe }}</p>
+  <div class="groups">
+    {% for group in references.groups %}
+    {% set links = references.links | pick(deeper.links, group.id) %}
+    {% if links.length %}
+    <div>
+      <h3>{{ group.name }}</h3>
+      <ul>
+        {% for link in links %}
+        <li><a href="{{ link.url or vio[example].url }}" target="_blank" rel="noopener">{{ link.name }} ↗</a>
+          {{ link.text }}{% if link.code %} <small>Contains code.</small>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>

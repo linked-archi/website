@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impact review sheet · Linked.Archi</title>
+  <meta name="description" content="Prepare a short recommendation for an architecture review. Print a blank sheet or fill it in locally and save your notes.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+  <script defer src="assets/sheet.js"></script>
+</head>
+<body class="worksheet">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html" aria-current="page">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="study wrap sheet">
+  <header class="intro">
+    <p class="eyebrow">Take it to your meeting</p>
+    <h1>Impact review sheet</h1>
+    <p class="lede screen">Choose a change, compare two records and identify the test that could change the decision. Use one sheet per change.</p>
+    <p class="context screen">This page keeps entries in the open tab. It sends nothing and has no automatic save. Save a copy before leaving, or print an empty sheet and write by hand.</p>
+    <p class="print-mode" id="print-mode"></p>
+  </header>
+  <div class="sheet-bar screen">
+    <label class="filter"><input type="checkbox" id="worked"> Show the VIO example</label>
+    <div><button id="save" class="textlink" type="button">Save text ↓</button><button type="button" class="button" id="print">Print / Save PDF</button></div>
+  </div>
+  <p class="fine screen" aria-live="polite" id="mode">Your sheet is editable. Switching to the example keeps your entries in this tab.</p>
+  <div class="fields">
+    <div class="wide">
+      <label for="change">1. What change needs a decision?</label>
+      <textarea rows="2" id="change" placeholder="System, proposed change and target date" autocomplete="off" data-example="Can VIO switch off the Reservation Platform on 31 March 2028?"></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div>
+      <label for="owner">2. Who decides?</label>
+      <textarea rows="4" id="owner" placeholder="Role or decision forum" autocomplete="off" data-example="Programme sponsor and change authority"></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div>
+      <label for="review">3. When will you review it?</label>
+      <textarea rows="4" id="review" placeholder="Meeting date or milestone" autocomplete="off" data-example="Before authorizing the March shutdown"></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div class="wide">
+      <label for="sources">4. Which records did you compare?</label>
+      <textarea rows="2" id="sources" placeholder="Names, dates, and any matches that still need checking" autocomplete="off" data-example="VIO starter checked 27 December 2026. Architecture model, service catalogue and application portfolio. RESA and RES Core refer to the Reservation Platform."></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div>
+      <label for="dependency">5. What still depends on it?</label>
+      <textarea rows="4" id="dependency" placeholder="Which links appear in only one list?" autocomplete="off" data-example="The catalogue adds Nordic Booking System and Data Lakehouse to the three application links in the model."></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div>
+      <label for="business">6. Which activity could be affected?</label>
+      <textarea rows="4" id="business" placeholder="A business task or scheduled job" autocomplete="off" data-example="Charter seat allocation and the next booking data load. Nordic Booking is due to retire on 31 December 2028."></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div class="wide">
+      <label for="check">7. What should someone demonstrate?</label>
+      <textarea rows="2" id="check" placeholder="Name the team, the test and what would count as success" autocomplete="off" data-example="Nordic Market IT to allocate and retrieve a charter booking without the old service. Data Platform Team to verify a scheduled load against expected records."></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div class="wide">
+      <label for="remaining">8. What evidence is still missing?</label>
+      <textarea rows="2" id="remaining" placeholder="Unconfirmed links, exceptions and follow-up owners" autocomplete="off" data-example="Reservations Core Team to check actual usage with all five consumer teams. Confirm business acceptance and a tested way to roll back."></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+    <div class="wide">
+      <label for="advice">9. What do you recommend, and what would change your mind?</label>
+      <textarea rows="2" id="advice" placeholder="Proceed, proceed with conditions, or defer. Give a reason and the next action." autocomplete="off" data-example="Keep March as the target and defer approval. Revisit after the teams demonstrate continuity and resolve outstanding dependencies."></textarea>
+      <div class="print-answer" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="fine print-credit">Linked.Archi · Impact review · Example adapted from fictional VIO Group by Linked.Archi · CC BY-SA 4.0</p>
+  <div class="after screen"><a href="getting-started.html" class="textlink">← Return to Getting started</a><a href="retirement-brief.pdf" class="textlink">Read the sponsor brief <small>PDF</small></a></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

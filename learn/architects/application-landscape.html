@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to build your first application landscape · Linked.Archi</title>
+  <meta name="description" content="Map the applications behind a single business task and find the people who can check the result.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · Application landscape</p>
+    <h1>How to build your first application landscape</h1>
+    <p class="lede">An application landscape shows which systems work together. Use Linked.Archi to trace the services behind one holiday quote and identify the teams needed for an airline launch.</p>
+    <p class="byline">28 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Follow a service in the catalogue</summary>
+    <p>Find Consumes api. Open Pricing Service and look for Owned by. You have followed one dependency to a team.</p>
+    <a href="https://linked-archi.github.io/rdf2docs/vio/backstage/vio-catalog/element/component/default/dynamic-packaging-service/index.html" target="_blank" rel="noopener">Follow a service in the catalogue ↗</a>
+  </details>
+  <p>A product manager wants to add a new airline. She asks which teams will need to test the first holiday that includes one of its flights. You have the application portfolio, a service catalogue and half an hour with her. Where do you start?</p>
+  <h2>Agree where the map ends</h2>
+  <p>Ask her to pick one example. Two people want a room and seats on the same flight. They need a price before they decide to book. Write the boundary at the top of the page.</p>
+  <blockquote>“From choosing the dates to seeing a priced package. Stop before taking a reservation or payment.”</blockquote>
+  <p>At VIO, a fictional tour operator, the portfolio describes the <strong>Dynamic Packaging Engine</strong> as the application that assembles flights, hotels and transfers. That makes it a good place to start. The <a href="https://linked-archi.github.io/rdf2docs/vio/backstage/vio-catalog/element/component/default/dynamic-packaging-service/index.html">service catalogue</a> names the Booking Domain Team as its owner.</p>
+  <h2>Follow one connection at a time</h2>
+  <p>Look up the services the engine uses. For each service, find the application that provides it and the team responsible. Write a question the product manager would recognize beside each one.</p>
+  <figure class="landscape" aria-label="The packaging engine uses services provided by three applications">
+    <strong>Dynamic Packaging Engine</strong>
+    <div><span>Flight Inventory Connector</span><span>Inventory Hub</span><span>Pricing Engine</span></div>
+    <figcaption>The packaging engine uses services from three other applications. Each line is a dependency recorded in the catalogue.</figcaption>
+  </figure>
+  <figure class="evidence-table">
+    <table aria-label="Three direct dependencies of the Dynamic Packaging Engine">
+      <thead><tr><th scope="col">What do we need to know?</th><th scope="col">Application and service</th><th scope="col">Team to ask</th></tr></thead>
+      <tbody>
+        <tr><td>Are there two seats?</td><td data-label="Application and service">Flight Inventory Connector<br><small>Flight Availability Service</small></td><td data-label="Team to ask">Inventory and Contracting Team</td></tr>
+        <tr><td>Is a room available?</td><td data-label="Application and service">Inventory Hub<br><small>Availability Service</small></td><td data-label="Team to ask">Inventory and Contracting Team</td></tr>
+        <tr><td>What is the price?</td><td data-label="Application and service">Pricing Engine<br><small>Pricing Service</small></td><td data-label="Team to ask">Revenue Management Team</td></tr>
+      </tbody>
+    </table>
+    <figcaption>VIO’s portfolio explains what the applications do. Its service catalogue records these three direct connections to the Dynamic Packaging Engine and names the teams.</figcaption>
+  </figure>
+  <p>Linked.Archi’s VIO example links the records for the same application across those sources. That is how you can follow a question about seats from the portfolio to the team that looks after the connection to the airlines.</p>
+  <h2>Use the map in the meeting</h2>
+  <p>Four applications give you three teams to invite, including the team that runs the engine. Ask the Booking Domain Team to assemble a package. Ask the Inventory and Contracting Team to check the seats and the room. Ask Revenue Management to check the quote.</p>
+  <p>There is a useful gap here. The description mentions transfers, yet none of the three service names tells you where transfer availability comes from. Perhaps the engine holds that information itself. Ask the team to show how it includes a transfer. Record the answer before adding another application to the map.</p>
+  <h2>Make your own first pass</h2>
+  <ol>
+    <li>Write down the task, the person who performs it and the last step you will cover.</li>
+    <li>Choose the application that brings the result together. Record who runs it.</li>
+    <li>Copy the three columns above. Add the source and the date someone checked each row.</li>
+    <li>Read the map back to the person who performs the task. Mark anything they need that the map cannot explain.</li>
+  </ol>
+  <p>Stop when you can name the first people to invite and the questions to bring them. Expand the map when their answers take you beyond that boundary.</p>
+  <div class="after">
+    <a class="button" href="worksheet.html">Prepare your review →</a>
+    <a class="textlink" href="api-change.html">Next · A change to pricing →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

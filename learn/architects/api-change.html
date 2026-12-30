@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What will break if we change this API? · Linked.Archi</title>
+  <meta name="description" content="Trace a proposed pricing change to three applications and agree on a business test with each team.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · Service changes</p>
+    <h1>What will break if we change this API?</h1>
+    <p class="lede">An API is an agreement about how software exchanges information. Use Linked.Archi to find the applications that read a price, then check whether they agree on what €380 means.</p>
+    <p class="byline">28 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Inspect the Pricing Service</summary>
+    <p>Select Relationships. Under Incoming, count the API Consumption rows. The API Provision row identifies the supplier.</p>
+    <a href="https://linked-archi.github.io/rdf2docs/vio/backstage/vio-catalog/element/api/default/pricing-api/index.html" target="_blank" rel="noopener">Inspect the Pricing Service ↗</a>
+  </details>
+  <p>Imagine the Revenue Management Team at VIO Group wants to change the way it quotes holidays. Its Pricing Engine supplies a Pricing Service to other applications through an API, an agreed way for applications to exchange information.</p>
+  <p>Suppose the service currently returns one amount for the whole party. The team proposes returning an amount per traveller instead. The name of the amount stays the same. Every application can still read the number.</p>
+  <h2>Make the contract visible</h2>
+  <p>An API contract includes what each value means. Put the same request to both versions and ask the team what the customer should see. Use a simple example with two adults paying the same price.</p>
+  <figure class="columns">
+    <div><b>Current agreement</b>
+      <span>Two adults</span><span>Service returns <strong>€760</strong> for both</span><span>Expected total <strong>€760</strong></span>
+    </div>
+    <div><b>Proposed agreement</b>
+      <span>Two adults</span><span>Service returns <strong>€380</strong> each</span><span>Expected total <strong>€760</strong></span>
+    </div>
+    <figcaption>A hypothetical change to VIO’s Pricing Service. The amounts and the two agreements are invented for this exercise.</figcaption>
+  </figure>
+  <p>If a screen displays the new amount as the total, the customer sees half the intended price. Testing with a single traveller would hide the mistake.</p>
+  <h2 class="new-page">Give each team a different question</h2>
+  <p>In Linked.Archi’s VIO sample, the <a href="https://linked-archi.github.io/rdf2docs/vio/backstage/vio-catalog/element/api/default/pricing-api/index.html">service catalogue</a> records three applications that use the Pricing Service. The portfolio explains what each application does. That suggests three checks to discuss with their owners.</p>
+  <ul>
+    <li><strong>Web Shop · Digital Channels Team.</strong> When a customer selects two adults, does the final page show €760 for the party? If the page also shows €380, is it clearly labelled per person?</li>
+    <li><strong>Dynamic Packaging Engine · Booking Domain Team.</strong> When the engine assembles the package, does it count each traveller exactly once? Keep all other charges at zero for this test.</li>
+    <li><strong>Reservation Platform · Reservations Core Team.</strong> When an agent retrieves the reservation, does the saved total agree with the quote the customer accepted?</li>
+  </ul>
+  <h2>Check which version each application uses</h2>
+  <p>A catalogue entry tells you who declared a dependency. Ask each team to show a recent request for the relevant operation and the version that handled it. An application might use the same service for a different purpose. A quiet day can also hide a scheduled run.</p>
+  <p>Compare the names in the service’s usage records with the three above. Ask the Revenue Management Team to identify any unfamiliar caller. Keep an unanswered question open until the team has checked a representative period.</p>
+  <h2>Write the condition for release</h2>
+  <blockquote>“Keep the existing agreement available until each affected team can show the correct total for two travellers and we know how to switch back.”</blockquote>
+  <p>For your own review, record the old meaning, the proposed meaning, one example that exposes the difference and the result each team should demonstrate. Add the version tested, the date and who saw the result.</p>
+  <div class="after">
+    <a class="button" href="worksheet.html">Plan your API review →</a>
+    <a class="textlink" href="application-landscape.html">Map the applications behind a task →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

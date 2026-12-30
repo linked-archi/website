@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="475" viewBox="0 0 760 475" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif" fill="#142a49" text-anchor="middle" font-size="21">
+  <title id="title">Which applications does the Dynamic Packaging Engine need for a quote?</title>
+  <desc id="description">Three arrows point from the Dynamic Packaging Engine to Flight Inventory Connector for flight availability, Inventory Hub for hotel availability and Pricing Engine for a price.</desc>
+  <metadata>Adapted from the fictional VIO Group by Linked.Archi. Reworded and redrawn for a holiday quote. https://github.com/linked-archi/sample-models/tree/main/integrated/vio · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/</metadata>
+  <rect width="760" height="475" rx="14" fill="#f3f7fb"/>
+  <g id="flight">
+    <rect x="26" y="24" width="308" height="64" rx="9" stroke="#32679b" stroke-width="2" fill="#fff"/>
+    <text x="180" y="63" font-weight="bold">Flight Inventory Connector</text>
+  </g>
+  <g id="hotel">
+    <rect x="426" y="24" width="308" height="64" rx="9" stroke="#32679b" stroke-width="2" fill="#fff"/>
+    <text x="580" y="63" font-weight="bold">Inventory Hub</text>
+  </g>
+  <g id="quote">
+    <rect x="209" y="201" width="342" height="66" rx="9" fill="#164b88"/>
+    <text x="380" y="241" fill="#fff" font-weight="bold">Dynamic Packaging Engine</text>
+  </g>
+  <g id="price">
+    <rect x="226" y="363" width="308" height="62" rx="9" stroke="#32679b" stroke-width="2" fill="#fff"/>
+    <text x="380" y="401" font-weight="bold">Pricing Engine</text>
+  </g>
+  <g id="flight-dependency" fill="#00695e">
+    <path d="M259 201V177H180V150 M180 118V99" fill="none" stroke="#00695e" stroke-width="3"/>
+    <path d="M180 90l-8 14h16z"/>
+    <text x="180" y="141">needs flight availability</text>
+  </g>
+  <g id="hotel-dependency" fill="#00695e">
+    <path d="M501 201V177H580V150 M580 118V99" fill="none" stroke="#00695e" stroke-width="3"/>
+    <path d="M580 90l-8 14h16z"/>
+    <text x="580" y="141">needs hotel availability</text>
+  </g>
+  <g id="price-dependency" fill="#00695e">
+    <path d="M380 267V294 M380 326V350" fill="none" stroke="#00695e" stroke-width="3"/>
+    <path d="M380 361l-8-14h16z"/>
+    <text x="380" y="317">needs a price</text>
+  </g>
+  <text x="380" y="458" font-size="17" fill="#365777">Arrow key  ·  consumer → provider</text>
+</svg>

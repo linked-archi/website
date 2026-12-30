@@ -1,0 +1,377 @@
+{
+  "groups": [
+    {"id": "example", "name": "Example data"},
+    {"id": "definitions", "name": "Definitions"},
+    {"id": "documentation", "name": "Documentation"},
+    {"id": "articles", "name": "Articles"}
+  ],
+  "links": {
+    "samples": {
+      "group": "example",
+      "name": "Sample models",
+      "url": "https://github.com/linked-archi/sample-models",
+      "text": "The models of both example companies, among others, to download.",
+      "code": true
+    },
+    "definitions-site": {
+      "group": "definitions",
+      "name": "Linked.Archi definitions",
+      "url": "https://meta.linked.archi/",
+      "text": "Every language and framework that is published, with its terms, rules and viewpoints."
+    },
+    "documentation-site": {
+      "group": "documentation",
+      "name": "Linked.Archi documentation",
+      "url": "https://meta.linked.archi/docs/",
+      "text": "Guides and worked examples for people who model, check and develop."
+    },
+    "articles-site": {
+      "group": "articles",
+      "name": "Linked.Archi publications",
+      "url": "https://pub.linked.archi/",
+      "text": "Articles and short concept pages on architecture knowledge."
+    },
+    "query": {
+      "group": "example",
+      "name": "The question behind the answer",
+      "text": "Read the query and run it on the published model.",
+      "code": true
+    },
+    "quote": {
+      "group": "example",
+      "name": "The holiday quote as data",
+      "url": "https://meta.linked.archi/examples/holiday-quote/",
+      "text": "Every element, relationship and view of the model, as it is stored."
+    },
+    "ferries": {
+      "group": "example",
+      "name": "The ferry company as data",
+      "url": "https://meta.linked.archi/examples/togaf-ferries/",
+      "text": "Every record, connection and view of the model, as it is stored."
+    },
+    "core": {
+      "group": "definitions",
+      "name": "The core",
+      "url": "https://meta.linked.archi/core",
+      "text": "What an element, a relationship, a view and a stakeholder are, for every language here.",
+      "code": true
+    },
+    "archimate4": {
+      "group": "definitions",
+      "name": "ArchiMate 4",
+      "url": "https://meta.linked.archi/archimate4/onto",
+      "text": "Each element and relationship, with its address and a link to the standard’s own text."
+    },
+    "archimate3": {
+      "group": "definitions",
+      "name": "ArchiMate 3.2",
+      "url": "https://meta.linked.archi/archimate3/onto",
+      "text": "Each element and relationship of the version that many models still use.",
+      "code": true
+    },
+    "archimate4-parts": {
+      "group": "definitions",
+      "name": "All parts of ArchiMate 4",
+      "url": "https://meta.linked.archi/archimate4/metamodel",
+      "text": "Definitions, rules, viewpoints and symbols in one list."
+    },
+    "archimate4-viewpoints": {
+      "group": "definitions",
+      "name": "ArchiMate 4 viewpoints",
+      "url": "https://meta.linked.archi/archimate4/viewpoints",
+      "text": "The purpose of each one, its concerns and the elements that belong in it."
+    },
+    "archimate4-capability": {
+      "group": "definitions",
+      "name": "Capability in ArchiMate 4",
+      "url": "https://meta.linked.archi/archimate4/onto#Capability",
+      "text": "The element on an ArchiMate capability map."
+    },
+    "archimate4-capability-map": {
+      "group": "definitions",
+      "name": "Capability Map in ArchiMate 4",
+      "url": "https://meta.linked.archi/archimate4/viewpoints#CapabilityMapViewpoint",
+      "text": "Whose questions the map answers and what belongs on it."
+    },
+    "archimate4-serving": {
+      "group": "definitions",
+      "name": "Serving in ArchiMate 4",
+      "url": "https://meta.linked.archi/archimate4/onto#Serving",
+      "text": "The relationship behind the solid arrow."
+    },
+    "archimate4-cooperation": {
+      "group": "definitions",
+      "name": "Application Cooperation in ArchiMate 4",
+      "url": "https://meta.linked.archi/archimate4/viewpoints#ApplicationCooperationViewpoint",
+      "text": "The viewpoint for a picture like the one you drew."
+    },
+    "togaf": {
+      "group": "definitions",
+      "name": "TOGAF records and connections",
+      "url": "https://meta.linked.archi/togaf/onto",
+      "text": "The 36 kinds of record and the 71 kinds of connection."
+    },
+    "togaf-domains": {
+      "group": "definitions",
+      "name": "TOGAF records by domain",
+      "url": "https://meta.linked.archi/togaf/tax#ByDomain",
+      "text": "The same kinds of record, in the panels of the metamodel."
+    },
+    "togaf-capability": {
+      "group": "definitions",
+      "name": "Business Capability in TOGAF",
+      "url": "https://meta.linked.archi/togaf/onto#BusinessCapability",
+      "text": "One of TOGAF’s kinds of record."
+    },
+    "togaf-capability-map": {
+      "group": "definitions",
+      "name": "Business Capability Map in TOGAF",
+      "url": "https://meta.linked.archi/togaf/viewpoints#BusinessCapabilityMap",
+      "text": "The diagram that TOGAF lists for Phases A and B."
+    },
+    "togaf-artifacts": {
+      "group": "definitions",
+      "name": "TOGAF artifacts by phase",
+      "url": "https://meta.linked.archi/togaf/viewpoints",
+      "text": "The 73 catalogs, matrices and diagrams, each with the kinds of record that belong in it."
+    },
+    "togaf-templates": {
+      "group": "definitions",
+      "name": "TOGAF document templates",
+      "url": "https://meta.linked.archi/togaf/deliverable-templates",
+      "text": "The sections of the five documents and the question behind each section."
+    },
+    "togaf-parts": {
+      "group": "definitions",
+      "name": "All parts of TOGAF",
+      "url": "https://meta.linked.archi/togaf/metamodel",
+      "text": "Kinds of record, rules, viewpoints and document templates in one list."
+    },
+    "backstage": {
+      "group": "definitions",
+      "name": "Backstage",
+      "url": "https://meta.linked.archi/backstage/onto",
+      "text": "The terms of a service catalogue, such as component, system, API and ownership."
+    },
+    "leanix": {
+      "group": "definitions",
+      "name": "LeanIX",
+      "url": "https://meta.linked.archi/leanix/onto",
+      "text": "The terms of an application portfolio, such as application and business capability."
+    },
+    "leanix-capability": {
+      "group": "definitions",
+      "name": "Business Capability in LeanIX",
+      "url": "https://meta.linked.archi/leanix/onto#BusinessCapability",
+      "text": "The capability fact sheet of an application portfolio."
+    },
+    "introduction": {
+      "group": "documentation",
+      "name": "What is Linked.Archi?",
+      "url": "https://meta.linked.archi/docs/guide/what-is-linked-archi/",
+      "text": "The longer answer, with the standards it is built on and its scope."
+    },
+    "building-blocks": {
+      "group": "documentation",
+      "name": "Semantic building blocks",
+      "url": "https://meta.linked.archi/docs/guide/foundations/semantic-building-blocks/",
+      "text": "What a taxonomy, an ontology and a knowledge graph are, and what each is for.",
+      "code": true
+    },
+    "data-and-knowledge": {
+      "group": "documentation",
+      "name": "Architectural data and architectural knowledge",
+      "url": "https://meta.linked.archi/docs/guide/foundations/architectural-data-vs-architectural-knowledge/",
+      "text": "Why a list of applications does not yet support a decision.",
+      "code": true
+    },
+    "distributed": {
+      "group": "documentation",
+      "name": "Distributed by nature",
+      "url": "https://meta.linked.archi/docs/guide/foundations/distributed-by-nature/",
+      "text": "Why architecture records live in many tools, and how they can still answer one question."
+    },
+    "bridging": {
+      "group": "documentation",
+      "name": "Bridging architecture silos",
+      "url": "https://meta.linked.archi/docs/guide/how-linked-archi-bridges-the-gap/",
+      "text": "How models from several tools are joined while each keeps its own terms.",
+      "code": true
+    },
+    "practice": {
+      "group": "documentation",
+      "name": "Architecture practice from scratch",
+      "url": "https://meta.linked.archi/docs/practice/architecture-practice-from-scratch/",
+      "text": "A series in seven parts. The first four need no technical background."
+    },
+    "archimate-guide": {
+      "group": "documentation",
+      "name": "ArchiMate 4.0 modelling guide",
+      "url": "https://meta.linked.archi/docs/guide/archimate/archimate-4.0-modeling-guide/",
+      "text": "How to write, check, query and extend a model, with a worked example.",
+      "code": true
+    },
+    "archimate-versions": {
+      "group": "documentation",
+      "name": "ArchiMate 3.2 and 4 compared",
+      "url": "https://meta.linked.archi/docs/guide/archimate/archimate-3.2-vs-4.0/",
+      "text": "What changed, why it changed and how to move a model.",
+      "code": true
+    },
+    "relationships": {
+      "group": "documentation",
+      "name": "Relationship modelling guide",
+      "url": "https://meta.linked.archi/docs/guide/relationship-modeling-guide/",
+      "text": "How a relationship is stored so that it can carry a source and a date.",
+      "code": true
+    },
+    "names": {
+      "group": "documentation",
+      "name": "Names and labels per audience",
+      "url": "https://meta.linked.archi/docs/guide/names-and-labels-per-audience/",
+      "text": "How one element can have a different name for each group of readers.",
+      "code": true
+    },
+    "languages": {
+      "group": "documentation",
+      "name": "Modelling languages guide",
+      "url": "https://meta.linked.archi/docs/guide/modeling-languages-guide/",
+      "text": "Which languages are published and how to combine them.",
+      "code": true
+    },
+    "togaf-guide": {
+      "group": "documentation",
+      "name": "TOGAF modelling guide",
+      "url": "https://meta.linked.archi/docs/guide/togaf/modeling-guide/",
+      "text": "The metamodel, all that is published for it and a worked example of a bank.",
+      "code": true
+    },
+    "frameworks": {
+      "group": "documentation",
+      "name": "EA frameworks compared",
+      "url": "https://meta.linked.archi/docs/practice/ea-frameworks-compared/",
+      "text": "TOGAF beside Zachman, EA on a Page and ADMIT.",
+      "code": true
+    },
+    "templates": {
+      "group": "documentation",
+      "name": "Deliverable templates",
+      "url": "https://meta.linked.archi/docs/guide/deliverable-templates/",
+      "text": "How a document is generated and how to write a template of your own.",
+      "code": true
+    },
+    "validation": {
+      "group": "documentation",
+      "name": "Validation guide",
+      "url": "https://meta.linked.archi/docs/guide/validation/",
+      "text": "How a program checks a rule such as “every application has an owner”.",
+      "code": true
+    },
+    "use-cases": {
+      "group": "documentation",
+      "name": "Use cases",
+      "url": "https://meta.linked.archi/docs/guide/use-cases/",
+      "text": "Portfolio, compliance and decision questions that need more than one source.",
+      "code": true
+    },
+    "tools": {
+      "group": "documentation",
+      "name": "The tools",
+      "url": "https://tools.linked.archi/",
+      "text": "What each tool is for and where to get it."
+    },
+    "rediscovery": {
+      "group": "articles",
+      "name": "Rediscovery does not scale",
+      "url": "https://pub.linked.archi/posts/rediscovery-does-not-scale/",
+      "text": "Why diagrams made for one meeting do not add up to knowledge."
+    },
+    "why-model": {
+      "group": "articles",
+      "name": "Why model this?",
+      "url": "https://pub.linked.archi/posts/why-model-this/",
+      "text": "How to say what a model is worth before you build it.",
+      "code": true
+    },
+    "capture-wall": {
+      "group": "articles",
+      "name": "The capture wall",
+      "url": "https://pub.linked.archi/posts/the-capture-wall/",
+      "text": "Why most architecture knowledge never reaches the repository.",
+      "code": true
+    },
+    "human": {
+      "group": "articles",
+      "name": "Architecture needs a human in the loop",
+      "url": "https://pub.linked.archi/posts/architecture-human-in-the-loop/",
+      "text": "What an architect found in a model that had passed every check."
+    },
+    "la-gram": {
+      "group": "articles",
+      "name": "Authoring at the start of the chain",
+      "url": "https://pub.linked.archi/posts/rdf-first-authoring-with-la-gram/",
+      "text": "Why a model should be checked while it is drawn.",
+      "code": true
+    },
+    "archi": {
+      "group": "articles",
+      "name": "Integrating the Archi tool",
+      "url": "https://pub.linked.archi/posts/integrating-archi-tool-knowledge-graphs/",
+      "text": "How to use the ArchiMate models you already have in Archi.",
+      "code": true
+    },
+    "custom-relationships": {
+      "group": "articles",
+      "name": "Custom relationship types on ArchiMate 4",
+      "url": "https://pub.linked.archi/posts/custom-archimate-relationship-types/",
+      "text": "How to add a relationship of your own and keep ArchiMate’s checks.",
+      "code": true
+    },
+    "reification": {
+      "group": "articles",
+      "name": "A story of reification",
+      "url": "https://pub.linked.archi/posts/a-story-of-reification/",
+      "text": "Why a relationship has to be a line and a record at the same time.",
+      "code": true
+    },
+    "technical-capabilities": {
+      "group": "articles",
+      "name": "Business and technical capabilities",
+      "url": "https://pub.linked.archi/posts/business-vs-technical-capabilities/",
+      "text": "What the word means in TOGAF, in ArchiMate and in the tools."
+    },
+    "identification": {
+      "group": "articles",
+      "name": "Capability identification approaches",
+      "url": "https://pub.linked.archi/posts/capability-identification-approaches/",
+      "text": "Two ways to find your capabilities, and when each works.",
+      "code": true
+    },
+    "time": {
+      "group": "articles",
+      "name": "The TIME framework in Linked.Archi",
+      "url": "https://pub.linked.archi/posts/guide-linked-archi-time-framework/",
+      "text": "How a decision to tolerate, invest, migrate or eliminate is recorded with its evidence.",
+      "code": true
+    },
+    "ea-services": {
+      "group": "articles",
+      "name": "Tracing EA services to the architecture they change",
+      "url": "https://pub.linked.archi/posts/ea-services-development-knowledge-graph/",
+      "text": "How to show what a review or an impact analysis led to.",
+      "code": true
+    },
+    "stakeholder-views": {
+      "group": "articles",
+      "name": "Stakeholder-driven views",
+      "url": "https://pub.linked.archi/concepts/stakeholder-views/",
+      "text": "How one set of records gives each reader a view of their own, on half a page."
+    },
+    "integration": {
+      "group": "articles",
+      "name": "Semantic integration",
+      "url": "https://pub.linked.archi/concepts/semantic-integration/",
+      "text": "How tools are connected through one set of terms, on half a page."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to find dependencies before retiring an application · Linked.Archi</title>
+  <meta name="description" content="How a tour operator compares a service catalogue with its architecture model before retiring a booking platform.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · Impact analysis</p>
+    <h1>How to find dependencies before retiring an application</h1>
+    <p class="lede">A retirement plan depends on knowing who still uses a service. Linked.Archi lets you compare the architecture diagram with the service catalogue and find two more teams to consult.</p>
+    <p class="byline">27 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Compare the two lists</summary>
+    <p>Switch on the service catalogue. Which applications appear only in the second source?</p>
+    <a href="getting-started.html#compare">Compare the two lists →</a>
+  </details>
+  <p>Imagine you have ten minutes before a meeting about closing down a booking platform. You open the architecture model and find five things that depend on the Booking Service. A colleague checks the service catalogue and finds five consumers. You have time for one more question.</p>
+  <blockquote>“Could you read me the five names?”</blockquote>
+  <p>At VIO Group, a fictional tour operator, the answer changes the invitation list. The enterprise architect and the delivery teams have each kept useful records. They have counted different things.</p>
+  <h2>Read across the two lists</h2>
+  <figure class="columns">
+    <div><b>Architecture model</b>
+      <span>Agent Desktop</span><span>Trade Partner Portal</span><span>Web Shop</span>
+      <span>Amend Booking <small>· process</small></span><span>Book Holiday Package <small>· process</small></span>
+    </div>
+    <div><b>Service catalogue</b>
+      <span>Agent Desktop</span><span>Trade Partner Portal</span><span>Web Shop</span>
+      <span><strong>Data Lakehouse</strong></span><span><strong>Nordic Booking System</strong></span>
+    </div>
+    <figcaption>VIO’s Booking Service. The three shared applications come first. The last two entries in each column have different meanings.</figcaption>
+  </figure>
+  <p>The model tells us that amending a booking and booking a holiday package both rely on the service. Those are two useful business tests. Neither tells us which application calls the service overnight.</p>
+  <p>The catalogue gives us two additional leads. Data Lakehouse lists the old service as a dependency. So does Nordic Booking System. Even an architect who already knew about the lakehouse could have missed the link between it and the booking platform.</p>
+  <h2>How Linked.Archi helps</h2>
+  <p>The enterprise model calls the system <strong>Reservation Platform</strong>. The portfolio calls it <strong>RESA (Reservation System)</strong>. The catalogue uses <strong>RES Core (Reservation Platform)</strong>. The sample links those records so we can follow the same system from its planned retirement to the service it provides, the applications that use it and the teams responsible.</p>
+  <p>Those links took judgement. The portfolio also has a <em>Reservation Portal</em>. It represents the Trade Partner Portal, one of the customers of the service. Matching on the word “reservation” could put the supplier and its customer in the same row.</p>
+  <h2>Two invitations and a better agenda</h2>
+  <p>Keep the original three application teams on the invitation. Include the Reservations Core Team, which runs the old service. Then add two questions for two more teams.</p>
+  <ul>
+    <li><strong>Data Platform Team</strong> — When did the lakehouse last receive booking data, and where will the next load come from?</li>
+    <li><strong>Nordic Market IT</strong> — Can a booking agent still allocate a charter seat when the old service is unavailable?</li>
+  </ul>
+  <p>A team might answer that it moved months ago. Ask for the date and the evidence, then correct the source that still shows the old link. That saves the next reviewer from making the same call.</p>
+  <p>For your next review, bring the two lists you would ordinarily consult. Put an owner next to each unmatched name. For every business process you put aside while comparing applications, write down one test you want to see.</p>
+  <div class="after">
+    <a class="button" href="getting-started.html#compare">Try the comparison →</a>
+    <a class="textlink" href="charter-seats.html">Next · Charter seats in April →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to demonstrate the value of enterprise architecture · Linked.Archi</title>
+  <meta name="description" content="Show a sponsor what an architecture review changed in a payments release. Estimate how many reviews it takes to recover the time invested.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+  <script defer src="assets/value.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · Leadership</p>
+    <h1>How to demonstrate the value of enterprise architecture</h1>
+    <p class="lede">Which test would the release team have missed? Use Linked.Archi to trace a payment to the business activities it supports, then estimate whether repeating the review is worth the effort.</p>
+    <p class="byline">28 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Trace the Payment Service</summary>
+    <p>Choose Relationships. Under Outgoing, find the two targets marked Business Process. Check whether both appear in the original test plan.</p>
+    <a href="https://linked-archi.github.io/rdf2docs/vio/model/vio-ea/element/id-2c66c4a3f22e/index.html" target="_blank" rel="noopener">Trace the Payment Service ↗</a>
+  </details>
+  <p>Suppose the Payments Team at VIO Group is preparing a release. The draft plan checks that a customer can book a holiday and pay for it. You have a few minutes with the release lead. What would you ask?</p>
+  <blockquote>“What happens to the money when the customer changes the holiday?”</blockquote>
+  <p>In Linked.Archi’s example, the <a href="https://linked-archi.github.io/rdf2docs/vio/model/vio-ea/element/id-2c66c4a3f22e/index.html">Payment Service</a> supports both new bookings and amendments. The <a href="https://linked-archi.github.io/rdf2docs/vio/bpmn/amend-booking/view/Diagram_amend-booking/index.html">amendment process</a> explains why. If the holiday costs more, the agent collects the difference. If it costs less, the customer needs a refund.</p>
+  <h2>Keep the evidence of what changed</h2>
+  <figure class="columns">
+    <div><b>Draft release test</b>
+      <span>Book a €900 holiday.</span>
+      <span>Check the €900 payment.</span>
+    </div>
+    <div><b>Two tests to add</b>
+      <span>Change €900 to €960. Collect €60.</span>
+      <span>Change €900 to €850. Refund €50.</span>
+    </div>
+    <figcaption>Illustrative tests for a fictional tour operator. Each amendment starts with a separate, fully paid booking. Assume no change fees.</figcaption>
+  </figure>
+  <p>Ask the release lead whether these cases already run elsewhere. If they do, link to the results. If the lead adds them because of your review, keep the dated plans, the reason for the change and the eventual results. You can show a change in test coverage even if both pass. You cannot claim to have prevented a payment failure.</p>
+  <h2>Would the next review take less work?</h2>
+  <p>A sponsor deciding whether to fund repeat reviews has a second question. How much work will the team have to do each time the records change?</p>
+  <p>Compare the usual approach with one that reuses the links between services and business processes. Use the same change and the same checks. Add up everyone’s preparation, updates, corrections and validation. Two people working together for an hour use two staff-hours. Record waiting time separately.</p>
+  <p>Suppose a review usually takes 12 staff-hours. Reusing the links brings that to 7, after 8 hours of initial setup. The first review costs 3 extra hours. Over four reviews the team uses 36 hours instead of 48, freeing 12. These figures are illustrative.</p>
+  <section class="estimate" aria-labelledby="calc-title" id="calculator" hidden>
+    <h3 id="calc-title">Try your own review figures</h3>
+    <p class="screen">Enter staff-hours in quarter-hour increments and a whole number of reviews. The figures stay in your browser.</p>
+    <div class="estimate-fields">
+      <label>Usual hours per review<input id="usual" type="number" min="0" max="9999" step="0.25" value="12" required></label>
+      <label>Hours with reuse per review<input id="reuse" type="number" min="0" max="9999" step="0.25" value="7" required></label>
+      <label>One-off setup hours<input id="setup" type="number" min="0" max="9999" step="0.25" value="8" required></label>
+      <label>Number of reviews<input id="reviews" type="number" min="1" max="9999" step="1" value="4" required></label>
+    </div>
+    <output for="usual reuse setup reviews" aria-live="polite" aria-atomic="true"><strong id="balance"></strong><span id="totals"></span><span id="recovery"></span></output>
+    <button class="textlink screen" type="button" id="restore">Restore the example</button>
+  </section>
+  <p>Subtract the new total, including setup, from the usual total. Hours freed give the team time for other work. A budget saving needs evidence that spending will actually fall. Include fees and running costs in any funding decision.</p>
+  <h2>Agree when to stop</h2>
+  <p>Ask for one repeat review with a named sponsor. Agree the decision rule before you begin. Here is a request you can adapt.</p>
+  <div class="memo">
+    <p class="meta">Request to the release lead</p>
+    <p>“At the next payments change, give us one review alongside your usual process. We’ll compare the tests each review identifies and count all staff time. Please confirm which findings changed the plan.”</p>
+    <p>“If we miss a known critical case, pause and investigate. If we cover them all, continue only if we change a release decision or expect to recover the setup time within the reviews already scheduled.”</p>
+  </div>
+  <p>At the follow-up, bring the two plans, the hours and the lead’s verdict. If the usual process found the same cases sooner, say so. That gives the sponsor a reason to redirect the effort.</p>
+  <div class="after">
+    <a class="button" href="worksheet.html">Prepare a review →</a>
+    <a class="textlink" href="management-report.html">Write the board report →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

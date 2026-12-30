@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to turn an architecture model into a management report · Linked.Archi</title>
+  <meta name="description" content="Turn a capability map into a decision for a programme sponsor. Check 25 application links and take a worked report to your next review.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · Portfolio reporting</p>
+    <h1>How to turn an architecture model into a management report</h1>
+    <p class="lede">A portfolio review can reveal business activities at risk when systems retire. Use Linked.Archi to compare application support across two sources, then turn one finding into a decision for the board.</p>
+    <p class="byline">28 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Inspect the portfolio evidence</summary>
+    <p>Select Relationships for Charter Seat Allocation. Which two booking systems appear in the portfolio? Compare them with the architecture model below.</p>
+    <a href="https://linked-archi.github.io/rdf2docs/vio/leanix/vio-portfolio/element/df720624-eb50-5f6b-a116-4e4fef5e29ff/index.html" target="_blank" rel="noopener">Inspect the portfolio evidence ↗</a>
+  </details>
+  <p>Imagine you have ten minutes at a programme board meeting. You have a diagram of what the business does, a list of applications and a proposed replacement. Which part of the diagram deserves the board’s time?</p>
+  <h2>Choose what would change the decision</h2>
+  <p>At VIO Group, a fictional tour operator, two markets are considering a move to a shared booking system. I would look for any activity where <strong>every application known to support it is due to go</strong>. The board could then ask for evidence that someone has planned for that activity.</p>
+  <p>Take the <a href="https://linked-archi.github.io/rdf2docs/vio/model/vio-ea/view/v-capability-map/index.html">capability map</a>. A capability is something the business needs to be able to do. For each one, list the applications linked to it in the architecture model and the portfolio. Match the names, count each application once per capability and look up its stage in the portfolio.</p>
+  <figure class="evidence-table">
+    <table aria-label="Two capabilities in the proposed consolidation">
+      <thead><tr><th scope="col">Capability</th><th scope="col">Being phased out</th><th scope="col">Being introduced</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Booking Management</th><td data-label="Being phased out">Benelux Reservation System, Nordic Booking System, Reservation Platform</td><td data-label="Being introduced">Booking Orchestrator</td></tr>
+        <tr><th scope="row">Charter Seat Allocation</th><td data-label="Being phased out">Benelux Reservation System, Nordic Booking System</td><td data-label="Being introduced"><strong class="unknown">None recorded</strong></td></tr>
+      </tbody>
+    </table>
+    <figcaption>Two of the 13 capabilities with recorded application support in Linked.Archi’s VIO example. Neither row has an application marked active.</figcaption>
+  </figure>
+  <p>Only charter seat allocation meets our test. The <a href="https://linked-archi.github.io/rdf2docs/vio/model/vio-ea/element/id-3fb5a561005b/index.html">architecture model</a> links it to Benelux. The <a href="https://linked-archi.github.io/rdf2docs/vio/leanix/vio-portfolio/element/df720624-eb50-5f6b-a116-4e4fef5e29ff/index.html">portfolio</a> adds Nordic. That second record changes who needs to demonstrate the replacement.</p>
+  <p>The other twelve capabilities fall outside this particular check. Some depend on applications still being introduced. We have no basis for colouring those rows green.</p>
+  <h2>Give the board a choice</h2>
+  <p>The <a href="https://linked-archi.github.io/rdf2docs/vio/leanix/vio-portfolio/element/469ca1f5-54ec-50b6-90a3-2cbce3f74eca/index.html">Booking Orchestrator</a> might already handle charter seats. The link could be missing, or a market might use a separate tool. Here is the report I would send.</p>
+  <div class="memo">
+    <p class="meta">For decision · Market booking consolidation</p>
+    <p><strong>Recommendation.</strong> Continue planning. Keep charter seat allocation open until both markets can show how agents will do the work.</p>
+    <p><strong>Why it matters.</strong> Both systems listed for charter seat allocation are due to retire on 31 December 2028. We cannot yet tell how an agent will reserve seats from a fixed allocation after that date.</p>
+    <p><strong>Request.</strong> Ask the Booking Domain Team to run a demonstration with Benelux Market IT and Nordic Market IT before the next programme board. In each market, reserve two seats, retrieve the booking and check the remaining allocation.</p>
+    <p><strong>Next decision.</strong> If both market leads accept the result, record the supporting system and close this question. Otherwise bring back a costed option for keeping that market operating and revisit its retirement date.</p>
+  </div>
+  <h2>Try it with your own diagram</h2>
+  <p class="screen">Download the 25 links below. Hide the last two columns. Group the rows by capability and cross out any group with an active or incoming application. Compare the remaining group with the answer in column six.</p>
+  <p class="print-mode">Group the applications by capability. Cross out any group with an active or incoming application. In VIO’s example, only charter seat allocation remains.</p>
+  <p>Run the same check on one part of your portfolio. Set aside missing dates or unknown stages for an owner to check. Keep a list of activities with no recorded support at all. They never enter this calculation.</p>
+  <div class="after">
+    <a class="button" href="assets/vio-capabilities.csv" download>Download the 25 links · CSV</a>
+    <a class="textlink" href="architecture-value.html">Next · Show what the review changed →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

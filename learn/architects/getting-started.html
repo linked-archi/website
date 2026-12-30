@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started for architects · Linked.Archi</title>
+  <meta name="description" content="Follow four steps to decide what to check before an application retirement, with a working example and a printable sponsor brief.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+  <script defer src="assets/review.js"></script>
+</head>
+<body class="guide">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html" aria-current="page">Getting started</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="study wrap">
+  <header class="intro">
+    <p class="eyebrow">Getting started · 5 minutes</p>
+    <h1>Your first impact review</h1>
+    <p class="lede">You’re the architect at VIO Group, a fictional tour operator. The sponsor asks, “Can we switch off our Reservation Platform in March 2028?” Find the teams to consult and the tests to request.</p>
+    <p class="context">Linked.Archi is a set of open-source tools for working with architecture information. In this example, records from three tools are already matched. You can complete the review on this page.</p>
+  </header>
+  <div class="steps" aria-label="Review steps" role="navigation">
+    <a href="#model"><span>1</span>Read the model</a>
+    <a href="#compare"><span>2</span>Compare lists</a>
+    <a href="#test"><span>3</span>Choose a test</a>
+    <a href="#brief"><span>4</span>Brief the sponsor</a>
+  </div>
+  <section class="lesson" id="model" aria-labelledby="model-title">
+    <p class="meta">01 / 04 · Architecture model</p>
+    <h2 tabindex="-1" id="model-title">What depends on the Booking Service?</h2>
+    <p>The platform provides the Booking Service. When you ask Linked.Archi what depends on that service, the architecture model gives five answers. <strong>How many are applications?</strong></p>
+    <div class="panel">
+      <div class="controls"><strong>Booking Service</strong><label class="filter"><input type="checkbox" id="apps"> Show applications only</label></div>
+      <ul class="records" aria-label="Things the Booking Service serves">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Agent Desktop <span>Application</span></li>
+        <li class="process"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3M6 10h5m-5 4h3"/></svg>Amend Booking <span>Business process</span></li>
+        <li class="process"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3M6 10h5m-5 4h3"/></svg>Book Holiday Package <span>Business process</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2M8 9v11"/></svg>Trade Partner Portal <span>Application</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-6h14l2 6M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 13v8h14v-8M10 21v-6h4v6"/></svg>Web Shop <span>Application</span></li>
+      </ul>
+      <p class="finding" id="first-count" aria-live="polite">Five links include three applications and two business processes.</p>
+    </div>
+    <p>The application names tell you which teams to contact first. Keep the two processes on a separate list of things the business needs to test.</p>
+    <div class="actions step-actions"><a class="button" href="#compare">Compare with the catalogue <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+  <section class="lesson" id="compare" aria-labelledby="compare-title">
+    <p class="meta">02 / 04 · Service catalogue</p>
+    <h2 tabindex="-1" id="compare-title">Who else needs a call?</h2>
+    <p>The delivery teams keep their own list of applications that use the service. Linked.Archi matches the three you saw in the model and brings in the team responsible for each application. <strong>Show the extra dependencies</strong> to find the two teams you would have missed.</p>
+    <div class="panel">
+      <div class="controls"><strong>Booking Service consumers</strong><label class="filter"><input type="checkbox" id="extra"> Show extra dependencies only</label></div>
+      <table class="comparison">
+        <thead><tr><th>Application</th><th>Team to consult</th><th>Recorded in</th></tr></thead>
+        <tbody>
+          <tr class="additional"><th scope="row">Nordic Booking System</th><td>Nordic Market IT</td><td>Catalogue only</td></tr>
+          <tr class="additional"><th scope="row">Data Lakehouse</th><td>Data Platform Team</td><td>Catalogue only</td></tr>
+          <tr class="shared"><th scope="row">Agent Desktop</th><td>Retail and Contact Centre Team</td><td>Both</td></tr>
+          <tr class="shared"><th scope="row">Trade Partner Portal</th><td>Trade Partner Team</td><td>Both</td></tr>
+          <tr class="shared"><th scope="row">Web Shop</th><td>Digital Channels Team</td><td>Both</td></tr>
+        </tbody>
+      </table>
+      <p class="finding" aria-live="polite" id="second-count">Five applications appear in the catalogue. Three of these dependencies also appear in the architecture model.</p>
+    </div>
+    <p>Invite the five consumer teams and the <strong>Reservations Core Team</strong>, which provides the service. Ask each team to confirm whether the recorded connection is still in use.</p>
+    <a href="assets/vio-review.csv" class="textlink" download><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download the five applications and owners <small>CSV</small></a>
+    <div class="actions step-actions"><a class="textlink" href="#model">← Back</a><a class="button" href="#test">Check the business impact <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+  <section class="lesson" id="test" aria-labelledby="test-title">
+    <p class="meta">03 / 04 · Application portfolio</p>
+    <h2 tabindex="-1" id="test-title">What happens to charter seats in April?</h2>
+    <p>Follow one of the additional links. The portfolio says the Nordic Booking System helps VIO allocate seats on charter flights. Its own retirement is scheduled nine months after the platform it still lists as a dependency.</p>
+    <figure class="timeline">
+    <div><span>Reservation Platform</span><strong>31 March 2028</strong></div>
+    <div class="interval">9 months</div>
+    <div><span>Nordic Booking System</span><strong>31 December 2028</strong></div>
+    <figcaption>Planned retirement dates in VIO’s application portfolio.</figcaption>
+  </figure>
+    <p>The catalogue lists the replacement service as live. The records do not show whether Nordic Booking has moved to it. <strong>What evidence would you ask Nordic Market IT for?</strong></p>
+    <fieldset class="choices">
+      <legend class="sr">Select the most useful check</legend>
+      <label><input type="radio" name="check" value="date">An updated diagram showing the March retirement date.</label>
+      <label><input type="radio" name="check" value="journey">A demonstration that a booking agent can allocate a seat through the replacement without using the old service.</label>
+      <label><input type="radio" name="check" value="live">Confirmation that the replacement is running.</label>
+    </fieldset>
+    <p class="finding" id="feedback" aria-live="polite">Choose a check to see what it would establish.</p>
+    <div class="paper-test"><strong>Suggested test</strong><p>Ask a booking agent to allocate a seat through the replacement. Have Nordic Market IT trace the request and verify that the old service received no call.</p><p>For Data Lakehouse, ask the Data Platform Team to verify a scheduled load. A daytime booking test may miss a job that runs overnight.</p></div>
+    <details><summary>What about the Data Lakehouse?</summary><p>Ask the Data Platform Team to run a scheduled load against the replacement. Compare the records with an agreed sample and check for calls to the old service. An interactive booking test could miss a job that runs overnight.</p></details>
+    <div class="actions step-actions"><a class="textlink" href="#compare">← Back</a><a class="button" href="#brief">Prepare the recommendation <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+  <section class="lesson" id="brief" aria-labelledby="brief-title">
+    <p class="meta">04 / 04 · Decision for the sponsor</p>
+    <h2 tabindex="-1" id="brief-title">Keep March as the target. Defer approval.</h2>
+    <p>VIO has agreed to retire the platform. The decision still open is whether the evidence is strong enough to switch it off on 31 March. Here is a recommendation you could bring to the meeting.</p>
+    <div class="memo">
+      <p class="meta">Suggested meeting note</p>
+      <p>Two teams were missing from the first review list. Ask Nordic Market IT to demonstrate charter seat allocation on the replacement. Ask the Data Platform Team to verify its next data load.</p>
+      <p>Have the Reservations Core Team check recent usage with all five consumer teams. Return for approval with test results, business sign-off and a tested way to roll back.</p>
+    </div>
+    <div class="actions">
+      <a href="retirement-brief.pdf" class="button" target="_blank" rel="noopener">Open the one-page brief · PDF ↗</a>
+    </div>
+    <p class="fine">Print or save a copy from your PDF viewer. This example recommends tests. Their results are still unknown.</p>
+    <h3>Try it with your own decision</h3>
+    <p>Choose one change already on your calendar. Ask the architect and the service owner for their lists. Compare the names, agree which ones refer to the same application and take one unresolved question to the business owner.</p>
+    <div class="actions">
+      <a class="button subtle" href="worksheet.html">Use the blank review sheet</a>
+      <a class="textlink" href="model.html">Repeat the first step in la-gram →</a>
+    </div>
+    <div class="actions step-actions"><a class="textlink" href="#test">← Back</a><a href="#model" class="textlink" id="restart">Start again ↺</a></div>
+  </section>
+  <details class="evidence">
+    <summary>Where do these answers come from?</summary>
+    <p>These are results from the VIO starter model, checked on 27 December 2026. The exercise displays a saved comparison. It does not read live systems.</p>
+    <ul>
+      <li>The <strong>architecture model</strong> (ArchiMate) records what the Booking Service serves.</li>
+      <li>The <strong>service catalogue</strong> (Backstage) records applications and teams. All five application links are present there.</li>
+      <li>The <strong>application portfolio</strong> (LeanIX) supplies business capabilities and planned retirement dates.</li>
+    </ul>
+    <p>Someone matched the records across the three sources before this review. A similar name alone would be a reason to check a match.</p>
+    <p><a href="https://linked-archi.github.io/rdf2docs/vio/sparql.html#query=BASE%20%3Chttps%3A%2F%2Flinked.archi%2Fexamples%2Fvio%2F%3E%0APREFIX%20v%3A%3Conto%23%3E%0APREFIX%20s%3A%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%28STR%28%3Fapp%29%20AS%20%3Fapplication%29%20%28STR%28%3FteamName%29%20AS%20%3Fowner%29%20%28GROUP_CONCAT%28DISTINCT%20%3Fsource%3BSEPARATOR%3D%22%2C%20%22%29%20AS%20%3FrecordedIn%29%20%28GROUP_CONCAT%28DISTINCT%20STR%28%3Fname%29%3BSEPARATOR%3D%22%2C%20%22%29%20AS%20%3Fcapabilities%29%0AWHERE%20%7B%0A%20VALUES%20%28%3Fg%20%3Fsource%29%20%7B%28%3Cgraph%2Fprojected%2Farchimate%3E%20%22ArchiMate%22%29%20%28%3Cgraph%2Fprojected%2Fbackstage%3E%20%22Backstage%22%29%7D%0A%20GRAPH%20%3Fg%20%7B%20%3Cid%2Fapplication-component%2Freservation-platform%3E%20v%3AprovidesService%20%3Fservice.%20%3Fa%20v%3AusesService%20%3Fservice%20%7D%0A%20GRAPH%20%3Cidentity%2Fgraph%2Fids%3E%20%7B%20%3Fa%20s%3AprefLabel%20%3Fapp%20%7D%0A%20OPTIONAL%20%7B%20GRAPH%20%3Cgraph%2Fprojected%2Fbackstage%3E%20%7B%20%3Fa%20v%3AownedBy%20%3Fteam%20%7D%20GRAPH%20%3Cidentity%2Fgraph%2Fids%3E%20%7B%20%3Fteam%20s%3AprefLabel%20%3FteamName%20%7D%20%7D%0A%20OPTIONAL%20%7B%20GRAPH%20%3Cgraph%2Fprojected%2Fleanix%3E%20%7B%20%3Fa%20v%3AsupportsCapability%20%3Fcap%20%7D%20GRAPH%20%3Cidentity%2Fgraph%2Fids%3E%20%7B%20%3Fcap%20s%3AprefLabel%20%3Fname%20%7D%20%7D%0A%7D%0AGROUP%20BY%20%3Fa%20%3Fapp%20%3FteamName%0AORDER%20BY%20%3Fapplication" target="_blank" rel="noopener">Under the hood · run the comparison online (technical view) ↗</a></p>
+  </details>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br>ArchiMate is a registered trademark of The Open Group.</span>
+  </div>
+</footer>
+</body>
+</html>

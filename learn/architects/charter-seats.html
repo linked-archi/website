@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to check a gap between retirement dates · Linked.Archi</title>
+  <meta name="description" content="A business owner’s guide to turning two retirement dates into a test that can inform a decision.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · Business continuity</p>
+    <h1>How to check a gap between retirement dates</h1>
+    <p class="lede">What happens to charter seats in April if a booking service closes in March? Use Linked.Archi to connect the application that needs the service to its planned retirement date.</p>
+    <p class="byline">27 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Inspect the Nordic application</summary>
+    <p>Look for 2028-12-31 in the portfolio entry, then find Charter Seat Allocation under Relationships. Compare the date with the timeline below.</p>
+    <a href="https://linked-archi.github.io/rdf2docs/vio/leanix/vio-portfolio/element/d45a8c86-225d-57e5-9e49-2d0204883c86/index.html" target="_blank" rel="noopener">Inspect the Nordic application ↗</a>
+  </details>
+  <p>It is the first working morning in April. A booking agent needs to allocate two seats on a charter flight. In the proposed plan, the old Reservation Platform closed on 31 March. What will the agent use?</p>
+  <p>This is the question I would take to the programme sponsor at VIO Group, a fictional tour operator looking to reduce the cost of running its older systems.</p>
+  <h2>Two dates worth putting next to each other</h2>
+  <figure class="timeline">
+    <div><span>Reservation Platform</span><strong>31 March 2028</strong></div>
+    <div class="interval">9 months</div>
+    <div><span>Nordic Booking System</span><strong>31 December 2028</strong></div>
+    <figcaption>Planned retirement dates in VIO’s application portfolio.</figcaption>
+  </figure>
+  <p>The application portfolio links Nordic Booking to charter seat allocation. The service catalogue says the Nordic application uses a booking service provided by the retiring platform. Together, the records identify a task to test and a team to call.</p>
+  <p>They leave a crucial question unanswered. The Nordic team might move the application to a new service in February and keep it running until December. Or the team might already have moved and the catalogue could be out of date. Nine months between dates tells us very little about how long the dependency will last.</p>
+  <h2>Ask to see a booking</h2>
+  <p>“The replacement is live” sounds reassuring. It tells us the service is available. The sponsor needs to know whether a person can finish the job. Here is a request an architect could take to Nordic Market IT.</p>
+  <blockquote>“Show us an agent allocating two seats on a charter flight, then retrieving the booking. Can you show which service handled it?”</blockquote>
+  <p>Use a representative test booking in a controlled environment. Ask the business owner to check the booking and the number of seats left. Ask the service teams to trace the request and verify whether anything called the retiring platform during the test.</p>
+  <h2>Agree what each result changes</h2>
+  <ol>
+    <li><strong>The booking succeeds independently.</strong> Record the test date, the result and who witnessed it. Keep the March target while the other teams complete their checks.</li>
+    <li><strong>The booking still uses the old system.</strong> Ask Nordic Market IT for a migration date and a repeat test. If that date slips past March, bring the schedule back to the sponsor.</li>
+    <li><strong>No one can tell which service handled it.</strong> Leave the dependency open. Ask the Reservations Core Team what evidence they can collect before the next meeting.</li>
+  </ol>
+  <p>A successful booking answers one question. The Data Platform Team still needs to check its scheduled load. The other consumer teams need to confirm their own changes. The sponsor can now see what is outstanding, who will answer and what could change the decision.</p>
+  <p class="note">These are suggested checks for the sample. No operational test or migration outcome is implied.</p>
+  <div class="after">
+    <a class="button" href="retirement-brief.pdf">Read the sponsor brief · PDF</a>
+    <a class="textlink" href="worksheet.html">Prepare your own review →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<section class="trace" aria-labelledby="sample-title">
+  <div class="meta">Try Linked.Archi · Sample model</div>
+  <h2 id="sample-title">Who needs to test a price change?</h2>
+  <p>The architecture model lists three applications that use the Pricing Service. Linked.Archi matches them to their owners in the service catalogue.</p>
+  <label class="trace-switch"><input type="checkbox" checked> Include team owners</label>
+  <table>
+    <thead><tr><th>Application</th><th>Team to contact</th></tr></thead>
+    <tbody>{% for row in vio.pricing.rows %}
+      <tr><td>{{ row[0] | escape }}</td><td>{{ row[1] | escape }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <div class="trace-footer"><small>Fictional VIO Group · Sample results</small><a href="impact-analysis.html">How to find these teams →</a></div>
+</section>

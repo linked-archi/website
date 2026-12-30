@@ -1,0 +1,21 @@
+{
+  "name": "linked-archi-website",
+  "private": true,
+  "type": "module",
+  "description": "The source of linked.archi: the home page and the guides for architects.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('out', { recursive: true, force: true })\"",
+    "build": "npm run clean && eleventy",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check",
+    "links": "node scripts/links.mjs",
+    "served": "node scripts/served.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0"
+  }
+}

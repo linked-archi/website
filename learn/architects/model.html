@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask your first question in la-gram · Linked.Archi</title>
+  <meta name="description" content="Open a ready-made example in the browser, find the Booking Service on the diagram and ask what depends on it.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article-lab">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="model.html" aria-current="page">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read lab">
+  <header>
+    <p class="eyebrow">Hands-on guide · 5 minutes</p>
+    <h1>Ask a question about a diagram</h1>
+    <p class="lede">Use la-gram, the Linked.Archi modeller, to see what the retirement plan leaves out. You’ll open a sample, select one service and ask what depends on it.</p>
+    <p class="byline">Fictional VIO Group · Desktop browser recommended · Checked 27 December 2026</p>
+    <div class="actions">
+      <a class="button" rel="noopener" target="_blank" href="https://app.linked.archi/la-gram/?model=https://raw.githubusercontent.com/linked-archi/sample-models/main/integrated/vio/vio.trig">Open VIO in la-gram ↗</a>
+      <a class="textlink" href="getting-started.html#model">Follow the saved example instead →</a>
+    </div>
+    <p class="fine">The modeller opens online in a new tab. No account or company files needed. The pictures below work offline.</p>
+  </header>
+  <section>
+    <h2>1. Open the retirement plan</h2>
+    <p>In the left-hand <strong>Model</strong> panel, find <strong>VIO Group – Enterprise Architecture</strong> and expand <strong>Views</strong>. Double-click <strong>Reservation Platform Retirement</strong>. You may see a diagram called <em>Amend Booking</em> when you first arrive.</p>
+    <figure class="shot">
+      <a href="assets/01-retirement.png" target="_blank" rel="noopener"><img src="assets/01-retirement.png" alt="The selected retirement diagram in la-gram. On the left, the Reservation Platform sits above Booking Service. The new Booking Orchestrator is on the right."></a>
+      <figcaption>The plan connects the old and new systems to a cost objective. Open any picture at full size to see the labels.</figcaption>
+    </figure>
+    <p>The diagram tells you what is changing. Where are the applications that will need to switch? They are recorded elsewhere in the same model.</p>
+  </section>
+  <section>
+    <h2>2. Ask about the old service</h2>
+    <p>Right-click the rounded <strong>Booking Service</strong> box on the lower left. Choose <strong>Ask about this element…</strong> and look under <strong>Analysis</strong>. Select <strong>What depends on this element?</strong></p>
+    <figure class="shot">
+      <a href="assets/02-ask.png" target="_blank" rel="noopener"><img src="assets/02-ask.png" alt="Booking Service selected on the diagram, with Ask about this element highlighted in the right-click menu."></a>
+      <figcaption>Use the service on the left. The similarly named Booking Orchestration Service on the right is the replacement.</figcaption>
+    </figure>
+    <p>The question runs automatically. You can leave the text above the results alone.</p>
+  </section>
+  <section>
+    <h2>3. Read the five names</h2>
+    <p>Look at the results table below the diagram. Read the <strong>dependentLabel</strong> column. You may need to scroll down in the bottom panel to see Web Shop.</p>
+    <figure class="shot">
+      <a href="assets/03-results.png" target="_blank" rel="noopener"><img src="assets/03-results.png" alt="Five names in the answer, Agent Desktop, Amend Booking, Book Holiday Package, Trade Partner Portal and Web Shop."></a>
+      <figcaption>The questions panel in la-gram. The names in the third column are all you need for this exercise.</figcaption>
+    </figure>
+    <p>Agent Desktop, Trade Partner Portal and Web Shop are applications. Amend Booking and Book Holiday Package describe work people do. Keep both of those processes for testing.</p>
+    <details>
+      <summary>I got a different result</summary>
+      <p>Check that you opened the retirement diagram and selected <strong>Booking Service</strong> on the canvas. A catalogue entry can have the same name. The question also has a reverse direction, <em>What does this element depend on?</em>, which follows different links.</p>
+      <p>If the diagram is too small, switch off <strong>Palette</strong> in the toolbar and collapse the bottom panel while you select the service. If the hosted sample has changed or fails to load, use the saved comparison below.</p>
+    </details>
+  </section>
+  <section>
+    <h2>4. Check a second source</h2>
+    <p>Your answer covers the links recorded for the service you selected. The service catalogue has its own entries. Compare those with the three application names you just found. Which extra teams will you invite?</p>
+    <div class="after">
+      <a class="button" href="getting-started.html#compare">Compare the lists →</a>
+      <a class="textlink" href="worksheet.html">Take a blank review sheet →</a>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>

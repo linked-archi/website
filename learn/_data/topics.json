@@ -1,0 +1,32 @@
+[
+  {
+    "id": "models",
+    "name": "Linked.Archi and models",
+    "items": ["what-is-linked-archi", "architecture-model"],
+    "audience": "Architects, and the people who work with them. You need no technical knowledge. If you know ArchiMate or TOGAF well, this is a good place to start, because it shows what connected records add to them."
+  },
+  {
+    "id": "language",
+    "name": "ArchiMate",
+    "items": ["archimate", "archimate-elements-and-relationships", "archimate-viewpoints"],
+    "audience": "People who are new to ArchiMate, and anyone who has to read somebody else’s diagram. You need no technical knowledge. If you model in ArchiMate already, you will know most of this. Go to [the exercise](#try), or to [the definitions, the documentation and the articles](#deeper) at the end."
+  },
+  {
+    "id": "method",
+    "name": "TOGAF",
+    "items": ["togaf-adm", "togaf-records", "togaf-artifacts", "architecture-repository"],
+    "audience": "People who are new to TOGAF, and anyone who works with an architect who uses it. You need no technical knowledge. If you work with TOGAF already, you will know most of this. Go to [the exercise](#try), which uses a complete small model, or to [the definitions, the documentation and the articles](#deeper) at the end."
+  },
+  {
+    "id": "capabilities",
+    "name": "Business capabilities",
+    "items": ["business-capability", "capability-map", "application-capability-matrix"],
+    "audience": "People who are about to make or read their first capability map. You need no technical knowledge. If you have made several, go to [the exercise](#try), or to [the definitions and the articles](#deeper) at the end."
+  },
+  {
+    "id": "applications",
+    "name": "Applications and change",
+    "items": ["application-inventory", "application-dependencies", "impact-analysis"],
+    "audience": "Architects and application owners who want to try the work once on a small example. You need no technical knowledge. If you look after a large portfolio already, the example will seem small. [The cases](../architects/index.html#articles) start from a decision, such as a retirement or an API change."
+  }
+]

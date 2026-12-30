@@ -1,0 +1,35 @@
+Impact review · Fictional VIO Group · Pricing Service
+Worked example · Hypothetical change and prices · No tests run
+
+1. What change needs a decision?
+Can the Pricing Service replace a party total of €760 with a rate of €380 per adult for a two-adult quote?
+
+2. Who decides?
+For this exercise, the release lead decides after the three consumer teams report to the Revenue Management Team.
+
+3. When will you review it?
+At the release review, before withdrawing the party total.
+
+4. Which records did you compare?
+VIO starter checked 28 December 2026. Compare the holiday quote diagram and capability matrix with the wider service catalogue.
+
+5. What still depends on it?
+The diagram shows Dynamic Packaging Engine. The catalogue also lists Web Shop and Reservation Platform.
+
+6. Which activity could be affected?
+Package Assembly, displaying a quote and retrieving a saved reservation.
+
+7. What should someone demonstrate?
+Use one test quote for two adults, with no extras.
+Booking Domain Team · Dynamic Packaging Engine counts each adult once to reach €760.
+Digital Channels Team · Web Shop displays €760 for both adults.
+Reservations Core Team · An agent retrieves the same €760 total in Reservation Platform.
+
+8. What evidence is still missing?
+Each team must record the version, quote reference, observed amount, date and witness. Revenue Management Team must check for other callers and show how to restore the previous behaviour.
+
+9. What do you recommend, and what would change your mind?
+Keep the party total available. Withdraw it only after all three checks agree on €760, any additional callers are accounted for and the team demonstrates how to switch back.
+
+Adapted from VIO Group by Linked.Archi · https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/

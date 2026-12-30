@@ -1,0 +1,10 @@
+<figure class="evidence">
+  <figcaption>{{ question | escape }}</figcaption>
+  <table>
+    <thead><tr>{% for col in answer.headers %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in answer.rows %}
+      <tr>{% for cell in row %}<td>{{ cell | escape }}</td>{% endfor %}</tr>
+    {% endfor %}</tbody>
+  </table>
+  <p class="source-note">The answer Linked.Archi gives on the published model of the fictional VIO Group.</p>
+</figure>

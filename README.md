@@ -1,0 +1,88 @@
+# linked.archi
+
+The source of [linked.archi](https://linked.archi/): the home page, and the guides and cases for architects at
+[linked.archi/learn](https://linked.archi/learn/).
+
+| Folder | On the site | What it holds |
+|---|---|---|
+| `home/` | `/` | the home page and the pictures it needs, copied as they are |
+| `learn/guides/` | `/learn/` | the guides, one Markdown file each |
+| `learn/architects/` | `/learn/architects/` | the cases and the review sheets, as finished HTML pages |
+| `learn/assets/` | `/learn/assets/` | pictures, downloads and the card for link previews |
+| `learn/_data/`, `learn/_includes/` | | the lists of topics, links and saved answers, and the templates |
+| `scripts/` | | the checks, and the packing of a release |
+
+[Eleventy](https://www.11ty.dev/) builds the guides.
+
+## Build and read the site
+
+You need Node.js 22 or later.
+
+```sh
+npm ci
+npm test
+python3 -m http.server 8000 -d out/public
+```
+
+`npm test` builds the site into `out/public` and checks it. The last command serves it at <http://localhost:8000/>.
+
+- `npm run links` checks the addresses outside the site: whether each one answers, whether its anchor exists, and
+  whether the label "Contains code." is right. Run it before a release.
+- `npm run served` compares every file of your build with what linked.archi delivers.
+
+## Change or add a guide
+
+[AGENTS.md](AGENTS.md) has the rules for the text. A guide is a file in `learn/guides/`. Its name becomes its
+address: `archimate.md` is `/learn/archimate.html`. The top of the file sets:
+
+| Field | What it is for |
+|---|---|
+| `title`, `summary` | the heading, and the paragraph below it that search engines show too |
+| `teaser` | one line for the overview |
+| `action` | what the reader does in the exercise, for the list "On this page" |
+| `next` | the guide to read next, by its file name without `.md` |
+| `audience` | whom the guide is for. Without it, the page shows the text of its topic |
+| `deeper` | the closing section "Go deeper": a `text` of two to four sentences and the `links` |
+| `example`, `question` | a saved answer from `_data/vio.json` and its caption. It appears at `<!-- results -->` in the text |
+| `company` | `ferries` for a guide on NordFreight Ferries. It sets the credit line |
+
+To add a guide:
+
+1. Write the file. Start each section with `##`. One section is called `## Try it in Linked.Archi`.
+2. Add its name to a topic in `learn/_data/topics.json`. The overview follows that order.
+3. Take the links for "Go deeper" from `learn/_data/references.json`, or add one there.
+4. Run `npm test` and `npm run links`.
+
+The buttons that open a model lead to la-gram with the address of a published model. The models are in
+[sample-models](https://github.com/linked-archi/sample-models) and on
+[meta.linked.archi](https://meta.linked.archi/). The pictures of views are drawn by la-gram from the same models:
+open the model, choose the view and export it as SVG.
+
+`scripts/evidence.py` writes the saved answers in `learn/_data/vio.json`. It asks its questions of the public model of
+VIO Group and needs [pyoxigraph](https://pypi.org/project/pyoxigraph/):
+
+```sh
+python3 scripts/evidence.py <sample-models>/integrated/vio/vio.trig
+```
+
+`learn/card.svg` is the source of `learn/assets/card.png`, the picture in link previews. Render it at 1200 by 630 pixels
+with the fonts Sora and IBM Plex.
+
+## Release
+
+1. Check that the workflow **Site** has passed for the commit on `main`.
+2. Create the tag on that commit and push it. The tag is the version, such as `v1.2.0`.
+3. The workflow builds and checks the site again. Then it waits for approval in the environment `production`.
+4. After the approval it publishes the release, with a checksum and a build record. The server of linked.archi installs
+   the latest release within about five minutes.
+
+<https://linked.archi/release.json> names the release that is served.
+
+## Licence
+
+The code is licensed under the [Apache License 2.0](LICENSE). The guides, the cases and their pictures are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Those that use VIO Group are adapted from a sample model with
+another licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and keep it. The last lines of a page
+say which one applies.
+
+ArchiMate and TOGAF are registered trademarks of The Open Group, which has not reviewed or endorsed this site.

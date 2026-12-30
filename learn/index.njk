@@ -1,0 +1,42 @@
+---
+title: Learning Centre
+summary: "Learn enterprise architecture with Linked.Archi. Explore ArchiMate, TOGAF, business capabilities and application dependencies in a working example."
+overview: true
+audience: "Architects who meet a subject for the first time, and the people who work with them. Each guide uses one small example, and you need no technical knowledge. If you have worked with ArchiMate or TOGAF for years, start with [What is Linked.Archi?](guides/what-is-linked-archi.md) and [the cases](architects/index.html#articles). They show what connected records add to what you know. If you want to see how it works underneath, go to [the technical pages](#deeper)."
+deeper:
+  text: "The guides leave the technical side out. Behind them is **linked data**. Every record has a web address, and so has every kind of record. An ontology says what each kind means and how it may be connected. The sites below explain this for people who build with it."
+  links: [samples, definitions-site, building-blocks, documentation-site, tools, articles-site]
+---
+<div class="intro-band">
+  <div class="wrap opening">
+    <div>
+      <p class="meta">Linked.Archi · Learning Centre</p>
+      <h1>Enterprise architecture guides</h1>
+      <p class="lead">Linked.Archi connects architecture models, application portfolios and service catalogues. Learn how to read a diagram and use those connections to check the impact of a change.</p>
+      <a class="primary" href="what-is-linked-archi.html">What is Linked.Archi? →</a>
+    </div>
+    {% include "pricing.njk" %}
+  </div>
+</div>
+<div class="wrap library" id="library">
+  <aside class="audience"><strong>Who these guides are for</strong> {{ audience | inline | safe }}</aside>
+  <h2>Browse by topic</h2>
+  <div class="topics">
+    {% for topic in topics %}
+    <section aria-labelledby="{{ topic.id }}">
+      <h3 id="{{ topic.id }}">{{ topic.name }}</h3>
+      {% for slug in topic.items %}
+        {% set guide = collections.guides | bySlug(slug) %}
+        {% include "guide-link.njk" %}
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  <div class="further">
+    <div><h2>Architecture in practice</h2><p>See how the evidence changes a decision.</p></div>
+    <a href="architects/application-retirement.html">Which teams did the diagram miss? →</a>
+    <a href="architects/architecture-value.html">Was the extra review worth it? →</a>
+    <a href="architects/index.html#articles">Browse all eight cases →</a>
+  </div>
+  {% include "deeper.njk" %}
+</div>

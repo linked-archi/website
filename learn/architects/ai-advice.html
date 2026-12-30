@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to check AI-generated architecture advice · Linked.Archi</title>
+  <meta name="description" content="Check an AI recommendation against two architecture decisions and turn it into advice a programme lead can verify.">
+  <link rel="icon" href="assets/linked-archi.png">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="index.html#articles" aria-current="true">Articles</a>
+      <a href="model.html">Try the model</a>
+      <a href="worksheet.html">Review sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<article class="wrap read">
+  <header>
+    <p class="eyebrow">Architecture in practice · AI and judgement</p>
+    <h1>How to check AI-generated architecture advice</h1>
+    <p class="lede">An AI assistant cites two decisions to justify a system migration. Use Linked.Archi to find the original records and check what the board actually approved.</p>
+    <p class="byline">28 December 2026 &nbsp;·&nbsp; Updated 29 December 2026 &nbsp;·&nbsp; Fictional VIO Group</p>
+  </header>
+  <details class="check-source">
+    <summary>Try it in Linked.Archi · Run the decision lookup</summary>
+    <p>The question runs automatically. Scroll to the two results. Compare the Decision and Status columns before reading the explanation.</p>
+    <a href="https://linked-archi.github.io/rdf2docs/vio/sparql.html#query=BASE%20%3Chttps%3A%2F%2Flinked.archi%2Fexamples%2Fvio%2F%3E%0APREFIX%20v%3A%20%3Conto%23%3E%0APREFIX%20s%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20(STR(%3Flabel)%20AS%20%3FDecision)%20(STRAFTER(STR(%3Fstate)%2C%20%22%23%22)%20AS%20%3FStatus)%0AWHERE%20%7B%0A%20%20GRAPH%20%3Cdecisions%2Fgraph%2Fsemantic%3E%20%7B%0A%20%20%20%20%3Frecord%20v%3Aabout%20%3Cid%2Fapplication-component%2Fbenelux-reservation-system%3E%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20s%3AprefLabel%20%3Flabel%20%3B%20v%3AdecisionStatus%20%3Fstate%20.%0A%20%20%7D%0A%7D%0AORDER%20BY%20%3FDecision" target="_blank" rel="noopener">Run the decision lookup ↗</a>
+  </details>
+  <p>You are preparing the next release of the application roadmap at VIO Group, a fictional tour operator. A programme lead wants to know whether the Benelux Reservation System will move to the group’s Booking Orchestrator. Imagine an AI assistant drafts this paragraph.</p>
+  <blockquote>“The Architecture Board approved the move in May and confirmed it in September. Show the Benelux migration as committed on the roadmap. See ADR-0008 and ADR-0010.”</blockquote>
+  <p class="note">This is an illustrative answer written for the exercise. Both references exist in the sample.</p>
+
+  <h2>What did the board actually agree?</h2>
+  <p>Start with the word <strong>approved</strong>. Underline the action that follows it. In this case you need evidence that the board agreed to move an application. An agreement about how two systems exchange bookings would answer a different question.</p>
+  <p>In Linked.Archi, the Benelux Reservation System links to two architecture decision records. Both name the Architecture Board as the owner. Read the subject and status together.</p>
+  <figure class="evidence-table">
+    <table aria-label="Two decisions concerning the Benelux Reservation System">
+      <thead><tr><th scope="col">Record</th><th scope="col">Title in the record</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ADR-0008<br><time datetime="2026-05-20">20 May 2026</time></th><td data-label="Title in the record">Market booking systems integrate through the Booking API</td><td data-label="Status"><strong>Accepted</strong></td></tr>
+        <tr><th scope="row">ADR-0010<br><time datetime="2026-09-24">24 September 2026</time></th><td data-label="Title in the record">Consolidate market booking systems on the Booking Orchestrator</td><td data-label="Status"><strong class="unknown">Proposed</strong></td></tr>
+      </tbody>
+    </table>
+    <figcaption>VIO’s Architecture Board records. The Booking API is the common interface used to exchange bookings.</figcaption>
+  </figure>
+  <p>The Benelux system could stay in place and use the Booking API. That would satisfy the May decision. September’s proposal goes further. The draft borrows the approval from one record and attaches it to the action in the other.</p>
+
+  <h2>Rewrite the advice for the person who will act on it</h2>
+  <p>Give the programme lead the wording they can put on the roadmap. Include what would change your recommendation.</p>
+  <blockquote>“Show Benelux consolidation as proposed under ADR-0010. The board accepted the common booking interface under ADR-0008. Ask the Architecture Board for a later decision on consolidation before marking the move as committed.”</blockquote>
+  <p>Notice the limit of that answer. Another meeting may have taken place since the records were collected. If the programme lead has a newer decision, ask for its reference and check which systems it covers.</p>
+
+  <h2>Try this prompt on your next review</h2>
+  <p>Give the assistant the question and the decision records you are authorized to share. Ask it to make the reasoning easy for a colleague to check.</p>
+  <blockquote>“Using only the records supplied, tell me which action I can describe as approved. Give the reference, date, scope and status of each relevant decision. Separate proposals from commitments. Flag anything the records leave open. Draft two sentences for the roadmap and tell me what evidence would change them.”</blockquote>
+  <details>
+    <summary>Suppose the board accepts the September proposal. Can you mark the move complete?</summary>
+    <p>Approval would settle the direction. To mark the work complete, ask Benelux Market IT for evidence of the move and the business owner for confirmation that staff can carry out their work. Record when each check took place.</p>
+  </details>
+  <div class="after">
+    <a class="button" href="worksheet.html">Write a recommendation →</a>
+    <a class="textlink" href="management-report.html">Next · Report to management →</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
+    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+</body>
+</html>
