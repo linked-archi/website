@@ -12,11 +12,11 @@ The source of [linked.archi](https://linked.archi/): the home page, and the guid
 | `learn/_data/`, `learn/_includes/` | | the lists of topics, links and saved answers, and the templates |
 | `scripts/` | | the checks, and the packing of a release |
 
-[Eleventy](https://www.11ty.dev/) builds the guides.
+[Eleventy](https://www.11ty.dev/) builds the guides. `discovery.js` adds what search engines and AI agents read.
 
 ## Build and read the site
 
-You need Node.js 22 or later.
+You need Node.js 22 or later, and a clone with its whole history: the dates of the pages come from it.
 
 ```sh
 npm ci
@@ -67,6 +67,19 @@ python3 scripts/evidence.py <sample-models>/integrated/vio/vio.trig
 
 `learn/card.svg` is the source of `learn/assets/card.png`, the picture in link previews. Render it at 1200 by 630 pixels
 with the fonts Sora and IBM Plex.
+
+## Search engines and AI agents
+
+The build takes what they read from the pages, so nobody has to write or update it.
+
+| On the site | Source | What it is |
+|---|---|---|
+| the head of a guide or case | `discovery.js` | its address, the text and picture of a link preview, and [structured data](https://schema.org/) |
+| the date at the end of a page, `/sitemap.xml` | `discovery.js` | the day of the last commit that changed the page |
+| `/llms.txt` | `learn/llms.njk` | a [short map of the site](https://llmstxt.org/) for AI agents |
+
+Three things in `home/` are written by hand: the head of the home page, `robots.txt`, and `404.html`, which the server
+shows for an address it does not know. `npm test` checks that all of this agrees with the pages.
 
 ## Release
 

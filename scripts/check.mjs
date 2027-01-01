@@ -3,8 +3,8 @@
 // AGENTS.md explains the rules for the pages. This script holds the ones a program can check.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { headOf, home } from "../discovery.js";
 
-const home = "https://linked.archi/";
 const root = path.resolve("out/public");
 const learn = path.join(root, "learn");
 const read = file => readFileSync(file, "utf8");
@@ -23,6 +23,8 @@ function files(folder) {
 
 const all = files(root);
 const pages = all.filter(file => file.endsWith(".html"));
+const notFound = path.join(root, "404.html"); // The server shows it for an address it does not know.
+const addressOf = page => home + path.relative(root, page).replace(/(^|\/)index\.html$/, "$1");
 
 // Every link and picture has to lead to a file of the site, and every anchor has to exist.
 const used = new Set();
@@ -32,6 +34,9 @@ function follow(from, href) {
   if (/^[a-z]+:/i.test(own)) return;
   const [address, anchor] = own.split("#");
   const name = decodeURIComponent(address.split("?")[0]);
+  if (/(^|\/)index\.html$/.test(name)) {
+    fault(from, "leads to " + href + ". Leave out index.html, so that a page has one address.");
+  }
   let target = !name ? from : name.startsWith("/") ? path.join(root, name) : path.resolve(path.dirname(from), name);
   if (target.startsWith(root) && existsSync(target) && statSync(target).isDirectory()) target = path.join(target, "index.html");
   links++;
@@ -43,32 +48,48 @@ for (const file of all.filter(file => /\.(html|css|js)$/.test(file))) {
   const text = read(file).replace(/<!--[\s\S]*?-->/g, "");
   for (const [, href] of text.matchAll(/(?:href|src)="([^"]+)"/g)) follow(file, href);
   for (const [, href] of text.matchAll(/property="og:(?:image|url)" content="([^"]+)"/g)) follow(file, href);
+  for (const [, href] of text.matchAll(/"(?:url|item|image|logo)": "([^"]+)"/g)) follow(file, href);
   for (const [, href] of text.matchAll(/url\(["']?([^"')#][^"')]*)["']?\)/g)) follow(file, href);
 }
 
-// Files that no page here links to. The server adds the icon to every page, and the pages of the other
-// Linked.Archi sites show the logo.
-const elsewhere = ["favicon.svg", "img/la-logo-v1.png"];
+// Files that no page here links to. The server adds the icon to every page and shows the page 404.html. The pages of
+// the other Linked.Archi sites show the logo. Search engines ask for the other two by their names.
+const elsewhere = ["favicon.svg", "img/la-logo-v1.png", "404.html", "robots.txt", "sitemap.xml"];
 for (const file of all) {
   const name = path.relative(root, file);
-  if (!/\.(html|css|js|svg|png|ico|pdf|csv|txt|xlsx)$/.test(name)) fault(file, "is a kind of file the site does not serve.");
+  if (!/\.(html|css|js|svg|png|ico|pdf|csv|txt|xlsx|xml)$/.test(name)) fault(file, "is a kind of file the site does not serve.");
   else if (!file.endsWith("index.html") && !used.has(file) && !elsewhere.includes(name)) fault(file, "no page uses this file.");
 }
 
-for (const page of pages) {
-  const html = read(page);
-  const words = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ");
-  if (count(html, /<h1\b/g) !== 1) fault(page, "needs one main heading.");
-  if (html.includes("noindex")) fault(page, "is hidden from search engines.");
-  if (/(?:href|src)="[^"?]*\.ttl"/.test(html)) fault(page, "offers a model file as a download. Open it in la-gram instead.");
+function checkTrademarks(file, words) {
   for (const mark of ["ArchiMate", "TOGAF"]) {
     if (words.includes(mark) && !words.includes(mark + " is a registered trademark of The Open Group.")) {
-      fault(page, "needs the trademark sentence for " + mark + ".");
+      fault(file, "needs the trademark sentence for " + mark + ".");
     }
   }
+}
+
+const shown = new Map();
+for (const page of pages) {
+  const html = read(page);
+  checkTrademarks(page, html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " "));
+  if (count(html, /<h1\b/g) !== 1) fault(page, "needs one main heading.");
+  if (/(?:href|src)="[^"?]*\.ttl"/.test(html)) fault(page, "offers a model file as a download. Open it in la-gram instead.");
+  // A search result shows the title and the description, and a reader has to tell two pages apart by them.
+  for (const [part, text] of Object.entries(headOf(html))) {
+    if (!text) fault(page, "needs a " + part + ".");
+    else if (shown.has(text)) fault(page, "has the same " + part + " as " + shown.get(text) + ".");
+    shown.set(text, path.relative(root, page));
+  }
+  if (page === notFound) {
+    if (!html.includes('<meta name="robots" content="noindex">')) fault(page, "has to be hidden from search engines.");
+    if (/(?:href|src)="(?!\/|#|https:)/.test(html)) {
+      fault(page, "has a link that works in one folder only. Start it with a slash.");
+    }
+  } else if (html.includes("noindex")) fault(page, "is hidden from search engines.");
   if (!page.startsWith(learn)) continue;
   if (/<(?:link|script)\b[^>]*(?:href|src)="[^":?]+\.(?:css|js)"/.test(html)) fault(page, "loads a style sheet or script without a version.");
-  const address = home + path.relative(root, page).replace(/(^|\/)index\.html$/, "$1");
+  const address = addressOf(page);
   for (const tag of ['<link rel="canonical" href="' + address + '">', '<meta property="og:url" content="' + address + '">',
     '<meta property="og:title" content="', '<meta property="og:description" content="', '<meta property="og:image" content="']) {
     if (html.split(tag).length !== 2) fault(page, "needs one " + tag);
@@ -140,6 +161,68 @@ for (const [key, { group, url }] of Object.entries(references)) {
 for (const [key, { url, rows }] of Object.entries(data("vio"))) {
   if (!rows.length || !written.some(html => html.includes(url))) faults.push("The saved answer " + key + " needs results and a guide.");
 }
+
+// Search engines and AI agents read the structured data. A reader does not see it, so a mistake there would go unnoticed.
+function structuredData(page) {
+  const blocks = [...read(page).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  try {
+    if (blocks.length !== 1) throw new Error("There are " + blocks.length + " blocks.");
+    return JSON.parse(blocks[0][1])["@graph"];
+  } catch (error) {
+    fault(page, "needs one block of structured data that a program can read. " + error.message);
+    return [{}];
+  }
+}
+const described = new Map(pages.filter(page => page !== notFound).map(page => [page, structuredData(page)]));
+for (const [page, [subject]] of described) {
+  if (!page.startsWith(learn)) continue;
+  const html = read(page);
+  if (subject.url !== addressOf(page)) fault(page, "has another address in its structured data.");
+  const ending = ['<a href="' + subject.license + '">', '<time datetime="' + subject.dateModified + '">'];
+  if (page !== overview && !ending.every(part => html.includes(part))) {
+    fault(page, "needs a line at the end with its licence and the day of its last change.");
+  }
+  if (html.includes("<h3>Definitions</h3>") !== Boolean(subject.mentions)) {
+    fault(page, 'needs the definitions of "Go deeper" in its structured data.');
+  }
+}
+const cases = [...described.keys()].filter(page => described.get(page)[0].learningResourceType === "Case study");
+for (const [page, items] of [
+  [overview, guides.map(slug => path.join(learn, slug + ".html"))],
+  [path.join(learn, "architects/index.html"), cases]
+]) {
+  const named = (described.get(page)[0].hasPart || []).map(part => part.url);
+  if (String(named.sort()) !== String(items.map(addressOf).sort())) {
+    fault(page, "has to list every page of its kind, and name it in its structured data.");
+  }
+}
+// The home page describes the project and the site in full. The other pages repeat what identifies them.
+for (const part of described.get(overview).slice(2)) {
+  const full = described.get(start).find(other => other["@id"] === part["@id"]) || {};
+  if (Object.entries(part).some(([key, value]) => full[key] !== value)) {
+    fault(start, "describes " + part["@id"] + " differently from the guides.");
+  }
+}
+
+const addresses = [...described.keys()].map(addressOf);
+const sitemap = path.join(root, "sitemap.xml");
+const dated = [...read(sitemap).matchAll(/<loc>([^<]+)<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)];
+if (String(dated.map(match => match[1]).sort()) !== String([...addresses].sort())) {
+  fault(sitemap, "has to name every page once, with the day of its last change.");
+}
+
+const robots = path.join(root, "robots.txt");
+if (!read(robots).includes("\nSitemap: " + home + "sitemap.xml\n")) fault(robots, "has to name the sitemap.");
+if (/^Disallow: *\S/im.test(read(robots))) fault(robots, "hides a part of the site.");
+
+const agents = path.join(root, "llms.txt");
+const map = read(agents);
+checkTrademarks(agents, map);
+for (const [, href] of map.matchAll(/\]\(([^)]+)\)/g)) follow(agents, href);
+for (const address of addresses) {
+  if (address !== home && !map.includes("](" + address + ")")) fault(agents, "does not list " + address);
+}
+if (/[^\n -~]/.test(map)) fault(agents, "has a character outside ASCII. The server does not say how a text file is encoded.");
 
 // The pricing review exists as a page and as a text file. Both have to give the same nine answers.
 const sheet = path.join(learn, "architects/pricing-review.html");
