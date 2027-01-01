@@ -1,0 +1,58 @@
+---
+layout: false
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{#- A short map of the site for AI agents, in the format of https://llmstxt.org/. The titles and summaries come from the
+    pages. The text goes out as it stands, so every value is marked as safe: an apostrophe would become &#39; otherwise. -#}
+{%- macro entry(title, url, text) %}- [{{ title | ascii | safe }}]({{ url }}): {{ text | ascii | safe }}
+{% endmacro -%}
+# Linked.Archi
+
+> Linked.Archi is a set of open-source tools and open definitions for enterprise and IT architecture. It lets an architect record each thing once and use the same record in a diagram, a matrix and a document. This site has the guides and case studies for architects.
+
+The guides and case studies need no technical knowledge and contain no code. The definitions, the technical documentation, the articles and the tools have sites of their own. They are listed at the end.
+
+Linked.Archi is an independent project. ArchiMate is a registered trademark of The Open Group. TOGAF is a registered trademark of The Open Group. The Open Group has not reviewed or endorsed this site. VIO Group and NordFreight Ferries, the companies in the examples, are invented.
+
+The guides and case studies are licensed under CC BY 4.0, or CC BY-SA 4.0 if they use VIO Group. The last lines of a page name its licence and the day it was last updated.
+
+## Start here
+
+{{ entry("Enterprise architecture guides", home + "learn/", "All guides by topic.") }}
+{{- entry(cases["index"].title, cases["index"].url, cases["index"].summary) }}
+{{- entry(cases["getting-started"].title, cases["getting-started"].url, cases["getting-started"].summary) }}
+{{- entry(cases["model"].title, cases["model"].url, cases["model"].summary) }}
+{%- for topic in topics %}
+## Guides: {{ topic.name | ascii | safe }}
+
+{% for slug in topic.items -%}
+{% set guide = collections.guides | bySlug(slug) -%}
+{{ entry(guide.data.title, home + "learn/" + slug + ".html", guide.data.summary) }}
+{%- endfor %}
+{%- endfor %}
+## Case studies
+
+Each case starts from a decision, such as a retirement or an API change, and shows how to check the evidence first.
+
+{% for name in ["application-retirement", "charter-seats", "application-landscape", "api-change", "repository-gaps", "ai-advice", "management-report", "architecture-value"] -%}
+{{ entry(cases[name].title, cases[name].url, cases[name].summary) }}
+{%- endfor %}
+## Review sheets
+
+{{ entry(cases["worksheet"].title, cases["worksheet"].url, cases["worksheet"].summary) }}
+{{- entry(cases["pricing-review"].title, cases["pricing-review"].url, cases["pricing-review"].summary) }}
+## Technical sites
+
+For people who work with RDF, OWL, SHACL and SPARQL. They contain code.
+
+- [meta.linked.archi](https://meta.linked.archi/llms.txt): The ontologies, taxonomies, validation rules, viewpoints and notations, and their documentation. The address of a term is its identifier. It answers with RDF when asked for text/turtle or application/ld+json.
+- [pub.linked.archi](https://pub.linked.archi/llms.txt): Articles and short concept pages on architecture knowledge.
+- [tools.linked.archi](https://tools.linked.archi/): What each tool is for, and its latest release.
+- [la-gram](https://app.linked.archi/la-gram/): The modelling tool. It runs in the browser and needs no account.
+- [Sample models](https://github.com/linked-archi/sample-models): The models of the example companies, as RDF.
+
+## Skills for agents
+
+- [Agent skills](https://tools.linked.archi/tools/agent-skills/): Query and investigate an architecture model with tested SPARQL templates.
+- [linked-archi-authoring](https://tools.linked.archi/tools/linked-archi-authoring/): Add elements, relationships and views to a model, for a person to approve.

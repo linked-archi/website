@@ -1,0 +1,28 @@
+# Every crawler may read every page. The crawlers of AI services are named so that this needs no guessing.
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://linked.archi/sitemap.xml
+
+# A short map for AI agents (https://llmstxt.org/): https://linked.archi/llms.txt

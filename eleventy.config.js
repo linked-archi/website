@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { describe, headOf, history, home, plainText, sitemap } from "./discovery.js";
 
-const home = "https://linked.archi/";
 const laGram = "https://app.linked.archi/la-gram/?model=";
 const newTab = [laGram, "https://linked-archi.github.io/rdf2docs/", "https://meta.linked.archi/"];
 
@@ -24,27 +24,23 @@ function withVersions(html, folder) {
   });
 }
 
-// Adds the page's address for search engines, and what a link preview shows.
-function headTags(html, address) {
-  const title = html.match(/<title>(.*?)<\/title>/)[1].replace(/ · Linked\.Archi$/, "").replaceAll('"', "&quot;");
-  const description = html.match(/<meta name="description" content="([^"]*)">/)[1];
-  const type = address === home + "learn/" ? "website" : "article";
-  return html.replace("</head>", `  <link rel="canonical" href="${address}">
-  <meta property="og:type" content="${type}">
-  <meta property="og:site_name" content="Linked.Archi">
-  <meta property="og:url" content="${address}">
-  <meta property="og:title" content="${title}">
-  <meta property="og:description" content="${description}">
-  <meta property="og:image" content="${home}learn/assets/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Enterprise architecture guides. The Learning Centre of Linked.Archi.">
-  <meta name="twitter:card" content="summary_large_image">
-</head>`);
+// An overview is served at the address of its folder. Links lead there, so that a search engine meets one address only.
+function withFolderLinks(html) {
+  return html.replace(/href="((?:\.\.\/|[\w-]+\/)*)index\.html(?=[#"])/g, (_, folder) => 'href="' + (folder || "./"));
 }
 
 export default function (config) {
   config.addGlobalData("layout", "page.njk");
+  config.addGlobalData("home", home);
+  // The cases and sheets are finished pages, which no template knows. This lets llms.txt list them.
+  config.addGlobalData("cases", () => {
+    const folder = "learn/architects/";
+    return Object.fromEntries(readdirSync(folder).filter(name => name.endsWith(".html")).map(name => {
+      const { title, description } = headOf(readFileSync(folder + name, "utf8"));
+      const url = home + folder + (name === "index.html" ? "" : name);
+      return [name.slice(0, -5), { url, title: plainText(title), summary: plainText(description) }];
+    }));
+  });
   config.addGlobalData("permalink", () => data => "learn/" + (data.page.fileSlug || "index") + ".html");
 
   config.addCollection("guides", collection => {
@@ -74,6 +70,8 @@ export default function (config) {
     html.matchAll(/<h2 id="(part-\d+)">([^<]+)<\/h2>/g),
     ([, id, text]) => ({ id, text })
   ));
+  // The server does not say how a text file is encoded, so a text file gets no character outside ASCII.
+  config.addFilter("ascii", text => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-"));
   config.addFilter("shortTitle", title =>
     title.replace(/^How to (.)/, (_, first) => first.toUpperCase())
   );
@@ -144,14 +142,20 @@ export default function (config) {
     "learn/assets": "learn/assets",
     "learn/architects": "learn/architects"
   });
-  config.on("eleventy.after", ({ dir }) => {
+  config.on("eleventy.after", ({ dir, results }) => {
+    const pages = [{ address: home, ...history("home/index.html") }];
     for (const folder of ["learn/", "learn/architects/"]) {
       for (const name of readdirSync(path.join(dir.output, folder)).filter(n => n.endsWith(".html"))) {
         const file = path.join(dir.output, folder, name);
-        const html = withVersions(readFileSync(file, "utf8"), path.dirname(file));
-        writeFileSync(file, headTags(html, home + folder + (name === "index.html" ? "" : name)));
+        // A page that no template made was copied from the same place in the repository.
+        const made = results.find(result => path.resolve(result.outputPath) === path.resolve(file));
+        const page = { address: home + folder + (name === "index.html" ? "" : name), ...history(made?.inputPath || folder + name) };
+        const html = withFolderLinks(withVersions(readFileSync(file, "utf8"), path.dirname(file)));
+        writeFileSync(file, describe(html, page));
+        pages.push(page);
       }
     }
+    writeFileSync(path.join(dir.output, "sitemap.xml"), sitemap(pages));
   });
 
   return {

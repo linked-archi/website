@@ -1,4 +1,4 @@
-// Checks every address outside the site that the built pages in out/public use. Needs a connection.
+// Checks every address outside the site that the built pages and llms.txt in out/public use. Needs a connection.
 //
 // An address has to answer, a page has to contain the anchor, and the label "Contains code."
 // has to be right. Some servers refuse automated requests. Those are listed, to open by hand.
@@ -13,7 +13,7 @@ const labels = new Map();
 function files(folder) {
   return readdirSync(folder).flatMap(name => {
     const file = path.join(folder, name);
-    return statSync(file).isDirectory() ? files(file) : file.endsWith(".html") ? [file] : [];
+    return statSync(file).isDirectory() ? files(file) : name.endsWith(".html") || name === "llms.txt" ? [file] : [];
   });
 }
 
@@ -21,8 +21,8 @@ const plain = text => text.replaceAll("&amp;", "&").replaceAll("&quot;", '"').re
 for (const file of files(root)) {
   // The addresses in the head describe the page itself. The fonts of the home page have to answer too.
   const html = readFileSync(file, "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/<link rel="(?:canonical|preconnect)"[^>]*>/g, "");
-  for (const [, href] of html.matchAll(/href="(https?:[^"]*)"/g)) {
-    const address = plain(href);
+  for (const [, inPage, inText] of html.matchAll(/href="(https?:[^"]*)"|\]\((https?:[^)]*)\)/g)) {
+    const address = plain(inPage || inText);
     if (address.startsWith("https://linked.archi/")) continue;
     uses.set(address, (uses.get(address) || new Set()).add(path.relative(root, file)));
   }

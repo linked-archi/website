@@ -41,6 +41,13 @@ It leads to the guides and cases first. It names three levels by what a reader s
   meta.linked.archi.
 - Everything else that is technical goes into "Go deeper". A link to a page with code says "Contains code."
 
+## Search engines and AI agents
+
+- Every page has a title and a description of its own, because a search result often shows only these two. The title
+  names the subject or the question. The description says what the reader gets.
+- The structured data describes what the page shows. It holds no rating, review or question that a reader cannot find
+  there.
+
 ## Facts and pictures
 
 - A picture is a real output of the tools, or its caption says that it is a sketch.

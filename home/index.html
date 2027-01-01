@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linked.Archi — Enterprise Architecture as a Queryable Knowledge Graph</title>
-<meta name="description" content="Linked.Archi is an open semantic ecosystem for Enterprise &amp; IT Architecture. OWL ontologies, SKOS taxonomies and SHACL shapes turn distributed architecture sources into one queryable knowledge graph — enabling ontology-guided conversational analysis.">
+<meta name="description" content="Linked.Archi connects the architecture models, service catalogues and application lists your teams already keep, so that you can see what a change affects. Open source, with guides for architects.">
 <link rel="canonical" href="https://linked.archi/">
+<link rel="describedby" type="text/plain" href="/llms.txt">
 <!--<link rel="icon" href="favicon.svg" type="image/svg+xml">-->
   <link rel="shortcut icon" href="img/favicon.ico"/>
 
@@ -13,13 +14,13 @@
 <meta property="og:site_name" content="Linked.Archi">
 <meta property="og:url" content="https://linked.archi/">
 <meta property="og:title" content="Enterprise Architecture as a Queryable Knowledge Graph">
-<meta property="og:description" content="Turning distributed architecture sources into reusable knowledge, enabling ontology-guided conversational analysis.">
+<meta property="og:description" content="Linked.Archi connects the architecture models, service catalogues and application lists your teams already keep, so that you can see what a change affects. Open source, with guides for architects.">
 <meta property="og:image" content="https://linked.archi/og-linked-archi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Enterprise Architecture as a Queryable Knowledge Graph">
-<meta name="twitter:description" content="Turning distributed architecture sources into reusable knowledge, enabling ontology-guided conversational analysis.">
+<meta name="twitter:description" content="Linked.Archi connects the architecture models, service catalogues and application lists your teams already keep, so that you can see what a change affects. Open source, with guides for architects.">
 <meta name="twitter:image" content="https://linked.archi/og-linked-archi.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,14 +30,29 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Linked.Archi",
-  "applicationCategory": "DeveloperApplication",
-  "url": "https://linked.archi/",
-  "description": "An open semantic ecosystem for Enterprise & IT Architecture: OWL ontologies, SKOS taxonomies and SHACL shapes that turn distributed architecture sources into one queryable knowledge graph.",
-  "operatingSystem": "Any",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "author": { "@type": "Person", "name": "Kalin Maldzhanski" }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://linked.archi/#org",
+      "name": "Linked.Archi",
+      "url": "https://linked.archi/",
+      "logo": "https://linked.archi/img/la-logo-v1.png",
+      "description": "Linked.Archi is a set of open-source tools and open definitions for enterprise and IT architecture. It lets an architect record each thing once and use the same record in a diagram, a matrix and a document.",
+      "email": "info@linked.archi",
+      "sameAs": "https://github.com/linked-archi"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://linked.archi/#website",
+      "name": "Linked.Archi",
+      "alternateName": "linked.archi",
+      "url": "https://linked.archi/",
+      "description": "Linked.Archi connects the architecture models, service catalogues and application lists your teams already keep, so that you can see what a change affects. Open source, with guides for architects.",
+      "inLanguage": "en-GB",
+      "author": { "@type": "Person", "name": "Kalin Maldzhanski", "url": "https://linked.zone#me" },
+      "publisher": { "@id": "https://linked.archi/#org" }
+    }
+  ]
 }
 </script>
 
@@ -203,7 +219,7 @@ footer a{color:#CFE0EC}
 .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1.6fr 1fr; gap:34px}
 .foot-grid .two{columns:2; column-gap:24px}
 .foot-grid .two li{break-inside:avoid}
-footer h4{font-family:'Sora',sans-serif; color:#fff; font-size:13px; letter-spacing:.12em;
+footer h3{font-family:'Sora',sans-serif; color:#fff; font-size:13px; letter-spacing:.12em;
   text-transform:uppercase; margin:0 0 14px}
 footer ul{list-style:none; margin:0; padding:0}
 footer li{margin-bottom:9px}
@@ -271,6 +287,7 @@ footer li{margin-bottom:9px}
   </div>
 </header>
 
+<main id="content">
 <div class="hero">
   <div class="wrap hero-in">
     <div>
@@ -351,7 +368,7 @@ footer li{margin-bottom:9px}
           <li><a href="/learn/architects/ai-advice.html">How to check AI-generated architecture advice</a></li>
           <li><a href="/learn/architects/architecture-value.html">How to demonstrate the value of enterprise architecture</a></li>
         </ul>
-        <a class="btn btn-ghost" href="/learn/architects/index.html#articles">Browse the case studies</a>
+        <a class="btn btn-ghost" href="/learn/architects/#articles">Browse the case studies</a>
       </article>
       <article class="card path" data-level="technical">
         <span class="level"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Technical</span>
@@ -527,6 +544,8 @@ footer li{margin-bottom:9px}
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -536,17 +555,17 @@ footer li{margin-bottom:9px}
           distributed architecture sources into reusable knowledge.</p>
       </div>
       <div>
-        <h4>For architects</h4>
+        <h3>For architects</h3>
         <ul>
           <li><a href="/learn/what-is-linked-archi.html">What is Linked.Archi?</a></li>
           <li><a href="/learn/architects/getting-started.html">Get started</a></li>
           <li><a href="/learn/">Guides</a></li>
-          <li><a href="/learn/architects/index.html#articles">Case studies</a></li>
+          <li><a href="/learn/architects/#articles">Case studies</a></li>
           <li><a href="https://app.linked.archi/la-gram/">la-gram Modeller</a></li>
         </ul>
       </div>
       <div data-level="technical">
-        <h4>Technical · contains code</h4>
+        <h3>Technical · contains code</h3>
         <ul class="two">
           <li><a href="https://meta.linked.archi/docs/guide/what-is-linked-archi/">Introduction</a></li>
           <li><a href="https://meta.linked.archi/docs/guide/">Guide</a></li>
@@ -559,7 +578,7 @@ footer li{margin-bottom:9px}
         </ul>
       </div>
       <div>
-        <h4>Project</h4>
+        <h3>Project</h3>
         <ul>
 <!--          <li><a href="https://gitlab.com/linked-archi/linked-archi-meta">GitLab</a></li>-->
           <li><a href="https://meta.linked.archi/docs/TRADEMARKS/">Trademarks</a></li>
