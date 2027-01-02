@@ -204,6 +204,17 @@ for (const [page, [subject]] of described) {
   }
 }
 const cases = [...described.keys()].filter(page => described.get(page)[0].learningResourceType === "Case study");
+// A case shows two days: that of its publication under the heading, written by hand, and that of its last change at the
+// end, which the build writes. A later day under the heading would soon be out of date.
+for (const page of cases) {
+  const html = read(page);
+  const [, line = ""] = html.match(/<p class="byline">([\s\S]*?)<\/p>/) || [];
+  const [published = "", day, words] = line.match(/^<time datetime="([^"]+)">([^<]+)<\/time>/) || [];
+  if (Date.parse(words + " UTC") !== Date.parse(day) || /\d{4}/.test(line.replace(published, ""))) {
+    fault(page, "needs one day under its heading, that of its publication, the same in words and in the attribute datetime.");
+  }
+  if (count(html, / · Updated <time /g) !== 1) fault(page, "needs the day of its last change once, at the end.");
+}
 for (const [page, items] of [
   [overview, guides.map(slug => path.join(learn, slug + ".html"))],
   [path.join(learn, "architects/index.html"), cases]

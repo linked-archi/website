@@ -99,7 +99,9 @@ function structuredData(html, { address, published, changed, license }) {
   }
   const mentions = definitions(html);
   if (mentions.length) page = { ...page, mentions };
-  if (license) page = { ...page, license, datePublished: published, dateModified: changed };
+  // A case shows the day of its publication under its heading. For another page it is the day of the first commit.
+  const [, shown = published] = html.match(/<p class="byline"><time datetime="([^"]+)">/) || [];
+  if (license) page = { ...page, license, datePublished: shown, dateModified: changed };
   page = { ...page, publisher: { "@id": project["@id"] }, isPartOf: { "@id": site["@id"] } };
 
   const steps = [{ name: site.name, item: home }, overview, ...(isOverview ? [] : [{ name, item: address }])];

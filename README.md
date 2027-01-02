@@ -102,6 +102,9 @@ shows for an address it does not know. `npm test` checks that all of this agrees
 
 `404.html` names every file from the root, such as `/site.css`, because the server shows it at any address.
 
+A case shows the day of its publication under its heading. Write that day by hand, once: the structured data takes it
+from there. Don't write the day of a later change in that line, because the build adds it at the end of the page.
+
 ## Release
 
 1. Check that the workflow **Site** has passed for the commit on `main`.
