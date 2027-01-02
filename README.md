@@ -25,6 +25,8 @@ python3 -m http.server 8000 -d out/public
 ```
 
 `npm test` builds the site into `out/public` and checks it. The last command serves it at <http://localhost:8000/>.
+For a wrong address that server shows a page of its own. To see the page that linked.archi shows, open
+<http://localhost:8000/404.html>.
 
 - `npm run links` checks the addresses outside the site: whether each one answers, whether its anchor exists, and
   whether the label "Contains code." is right. Run it before a release.
