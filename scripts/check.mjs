@@ -53,11 +53,13 @@ for (const file of all.filter(file => /\.(html|css|js)$/.test(file))) {
 }
 
 // Files that no page here links to. The server adds the icon to every page and shows the page 404.html. The pages of
-// the other Linked.Archi sites show the logo. Search engines ask for the other two by their names.
-const elsewhere = ["favicon.svg", "img/la-logo-v1.png", "404.html", "robots.txt", "sitemap.xml"];
+// the other Linked.Archi sites show the logo. Search engines ask for robots.txt and sitemap.xml by their names. The
+// licences of the fonts ask that their text goes wherever the font files go.
+const elsewhere = ["favicon.svg", "img/la-logo-v1.png", "404.html", "robots.txt", "sitemap.xml",
+  "fonts/OFL-Sora.txt", "fonts/OFL-IBM-Plex.txt"];
 for (const file of all) {
   const name = path.relative(root, file);
-  if (!/\.(html|css|js|svg|png|ico|pdf|csv|txt|xlsx|xml)$/.test(name)) fault(file, "is a kind of file the site does not serve.");
+  if (!/\.(html|css|js|svg|png|ico|pdf|csv|txt|xlsx|xml|woff2)$/.test(name)) fault(file, "is a kind of file the site does not serve.");
   else if (!file.endsWith("index.html") && !used.has(file) && !elsewhere.includes(name)) fault(file, "no page uses this file.");
 }
 
@@ -87,8 +89,8 @@ for (const page of pages) {
       fault(page, "has a link that works in one folder only. Start it with a slash.");
     }
   } else if (html.includes("noindex")) fault(page, "is hidden from search engines.");
-  if (!page.startsWith(learn)) continue;
   if (/<(?:link|script)\b[^>]*(?:href|src)="[^":?]+\.(?:css|js)"/.test(html)) fault(page, "loads a style sheet or script without a version.");
+  if (!page.startsWith(learn)) continue;
   const address = addressOf(page);
   for (const tag of ['<link rel="canonical" href="' + address + '">', '<meta property="og:url" content="' + address + '">',
     '<meta property="og:title" content="', '<meta property="og:description" content="', '<meta property="og:image" content="']) {
@@ -151,6 +153,21 @@ const overview = path.join(learn, "index.html");
 const listed = [...read(overview).matchAll(/data-guide="([^"]+)"/g)].map(match => match[1]);
 if (String(listed) !== String(guides)) fault(overview, "has to list the guides in the order of topics.json.");
 checkText(overview, read(overview).replace(/<section class="deeper"[\s\S]*?<\/section>/, "").replace(/^[\s\S]*<main/, "<main"));
+
+// Every page has the same header, so that the menu stands at the same place on all of them. Two things may differ:
+// only the home page has the menu "Technical" in it, and a page for architects marks the entry "For architects".
+const headerOf = page => (read(page).match(/<header class="site-head">[\s\S]*?<\/header>/)?.[0] || "")
+  .replace(/ *<details class="more"[\s\S]*?<\/details>\n/, "").replace(' aria-current="true"', "");
+if (!headerOf(start)) fault(start, "needs the header of the site.");
+for (const page of pages) {
+  if (headerOf(page) !== headerOf(start)) fault(page, "has another header than the home page.");
+}
+// The pages for architects also have the same links at the top of the footer.
+const footerLinks = page => read(page).match(/<div class="foot-top">[\s\S]*?<\/div>/)?.[0] || "";
+if (!footerLinks(overview)) fault(overview, "needs the links at the top of the footer.");
+for (const page of pages.filter(page => page.startsWith(learn))) {
+  if (footerLinks(page) !== footerLinks(overview)) fault(page, "has other links in its footer than the overview of the guides.");
+}
 
 const { groups, links: references } = data("references");
 const written = [overview, ...guides.map(slug => path.join(learn, slug + ".html"))].map(read);

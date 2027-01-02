@@ -1,0 +1,122 @@
+/* Linked.Archi · what every page shares: the fonts, the colours, the header with the menu and the footer. The
+   pages for architects also have the line of sections under the header. A page loads this file before its own
+   styles. */
+
+/* The site serves its fonts itself, so that no page asks another company's server for them. The files are in
+   fonts/, beside the licences they come under. IBM Plex comes in the parts that IBM cuts it into: "Latin1" holds the
+   letters and "Pi" the arrows. A browser fetches a part only when the page shows one of its characters. */
+@font-face{font-family:"Sora";font-style:normal;font-weight:400 800;font-display:swap;
+  src:url("fonts/sora-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;
+  src:url("fonts/ibm-plex-sans-var-roman-latin1.woff2") format("woff2");
+  unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+FB01-FB02}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;
+  src:url("fonts/ibm-plex-sans-var-roman-pi.woff2") format("woff2");
+  unicode-range:U+0E3F,U+2000-200D,U+2010-2012,U+2015-2016,U+2028-2029,U+202F,U+2032-2033,U+203C-203E,U+2042,U+2047-2049,U+2051,U+2053,U+2056,U+2058-205B,U+205D-205E,U+2070,U+2074-2079,U+2080-2089,U+20BC,U+20BE,U+20C0-20C1,U+20C3-20C4,U+2113,U+2116,U+2126,U+212E,U+2150-2151,U+2153-215E,U+2190-2199,U+21A9-21AA,U+21B0-21B3,U+21B6-21B7,U+21BA-21BB,U+21C4,U+21C6,U+2202,U+2206,U+220F,U+2211,U+2215,U+2219-221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+25CA,U+2713,U+274C,U+2B0E-2B11,U+2E3A-2E3B,U+ECE0,U+EFCC,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;
+  src:url("fonts/ibm-plex-sans-italic-latin1.woff2") format("woff2");
+  unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+FB01-FB02}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;
+  src:url("fonts/ibm-plex-mono-semibold-latin1.woff2") format("woff2");
+  unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+FB01-FB02}
+
+/* The colours. --soft keeps a contrast of 7 to 1 on white, and --slate 3.9 to 1, which is too little for small text.
+   --teal is for buttons, marks and links that stand alone on white. A link in a sentence takes --teal-dk. */
+:root{
+  --navy:#101F2E; --ink:#1B2C3D; --soft:#42586E; --slate:#6E839C;
+  --teal:#1F7E94; --teal-dk:#155060; --teal-lt:#2A93AB;
+  --teal-bg:rgba(31,126,148,.09); --teal-line:rgba(31,126,148,.22);
+  --bg:#FFFFFF; --bg-2:#F5F7FB; --bg-3:#EEF1F7;
+  --line:#E2E8F0; --line-dk:#C5D1DE;
+  --radius:14px;
+  --shadow:0 4px 18px rgba(16,31,46,.07);
+  --shadow-lg:0 14px 44px rgba(16,31,46,.11);
+  --display:'Sora',system-ui,sans-serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --head:66px; /* The height of the header. It stays at the top of the window. */
+}
+
+/* A link to a place in a page stops below the header, not behind it. */
+html{scroll-padding-top:calc(var(--head) + 14px)}
+/* The width of a page: 1132 pixels at most, and 24 pixels from each edge of a narrow window. */
+.wrap{width:min(1132px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.skip{position:absolute;top:-100px;left:16px;z-index:60;padding:10px 14px;background:#fff;color:var(--teal-dk);font-weight:600;border-radius:8px;box-shadow:var(--shadow-lg)}
+.skip:focus{top:10px}
+
+/* The header. The home page adds the menu "Technical" to it. */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px)}
+.nav-in{display:flex;align-items:center;gap:28px;height:var(--head)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font:800 17px/1.2 var(--display);letter-spacing:-.02em;
+  text-decoration:none}
+.brand:hover{color:var(--navy);text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;align-items:center;gap:24px;margin-left:auto}
+.nav-links a{color:var(--ink);font:600 14.5px/1.62 var(--sans);text-decoration:none}
+.nav-links a:hover{color:var(--ink);text-decoration:underline}
+.nav-links a[aria-current]{color:var(--teal)}
+.nav-links .nav-cta{padding:9px 16px;border-radius:9px;background:var(--teal);color:#fff}
+.nav-links .nav-cta:hover{background:var(--teal-dk);color:#fff;text-decoration:none}
+.burger{display:none;width:42px;height:36px;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:8px;
+  background:none;color:var(--ink);cursor:pointer}
+.burger::before{content:"";display:block;width:18px;height:2px;margin:auto;background:currentColor;
+  box-shadow:0 -6px currentColor,0 6px currentColor}
+
+/* The sections for architects. The one that the page belongs to is marked. */
+.site-sections{background:var(--bg-2);border-bottom:1px solid var(--line)}
+.site-sections .wrap{display:flex;flex-wrap:wrap;gap:0 26px}
+.site-sections a{padding:10px 0 8px;border-bottom:2px solid transparent;color:var(--soft);font:600 14px/1.5 var(--sans);
+  text-decoration:none}
+.site-sections a:hover{color:var(--teal-dk)}
+.site-sections a[aria-current]{border-bottom-color:var(--teal);color:var(--navy)}
+.site-sections a:focus-visible{outline-offset:-3px}
+
+/* The footer. Its content is the page's own: a line of links on the pages for architects, four columns on the home
+   page. */
+.site-foot{background:var(--navy);color:#9FB2C6;font:14.5px/1.62 var(--sans)}
+.site-foot .wrap{padding-block:34px 30px}
+.site-foot a{color:#CFE0EC}
+.site-foot a:hover{color:#fff}
+.site-foot :focus-visible{outline-color:#fff}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-bottom:20px;
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.site-foot .foot-brand{color:#fff;font:800 17px/1.2 var(--display);text-decoration:none}
+.foot-top nav{display:flex;flex-wrap:wrap;gap:6px 24px}
+.foot-top nav a{font-weight:600;text-decoration:none}
+.foot-top a:hover{text-decoration:underline}
+.site-foot .wrap>p{margin:14px 0 0;font-size:13px}
+.site-foot .foot-bottom,.site-foot .marks{color:#7D93A8}
+
+@media (max-width:960px){
+  .nav-links{display:none;position:absolute;top:var(--head);left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;
+    max-height:calc(100vh - var(--head));max-height:calc(100dvh - var(--head));overflow-y:auto;padding:10px 24px 18px;
+    background:#fff;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:11px 0}
+  .nav-links .nav-cta{margin-top:10px;padding:12px 16px;text-align:center}
+  .burger{display:block}
+}
+/* On a phone the sections keep one line. The line moves sideways when it is longer than the window. */
+@media (max-width:600px){
+  .site-sections{overflow-x:auto;scrollbar-width:none}
+  .site-sections::-webkit-scrollbar{display:none}
+  .site-sections .wrap{flex-wrap:nowrap;gap:0 16px;width:max-content;min-width:calc(100% - 48px);margin-inline:24px}
+  .site-sections a{font-size:13.5px;white-space:nowrap}
+}
+/* On paper: the name of the site at the top, and the line with the licence and the trademarks at the end. */
+@media print{
+  .site-head{position:static;border:0;background:none}
+  .nav-in{height:auto;min-height:12mm;padding-top:3mm;justify-content:center;align-items:flex-start}
+  .brand{font-size:15pt;pointer-events:none}
+  .brand svg{width:7mm;height:7mm}
+  .nav-links,.burger,.site-sections,.foot-top,.foot-bottom,.skip{display:none!important}
+  .site-foot{margin-top:6mm;background:none;color:inherit}
+  .site-foot .wrap{padding-block:3mm}
+  .site-foot a,.site-foot .marks{color:inherit}
+  .site-foot p{font-size:8.5pt}
+  /* A shadow is printed as a grey block. */
+  *,*::before,*::after{box-shadow:none!important}
+}

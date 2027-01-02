@@ -5,7 +5,7 @@ The source of [linked.archi](https://linked.archi/): the home page, and the guid
 
 | Folder | On the site | What it holds |
 |---|---|---|
-| `home/` | `/` | the home page and the pictures it needs, copied as they are |
+| `home/` | `/` | the home page with its pictures, and the style sheet and the fonts that every page shares |
 | `learn/guides/` | `/learn/` | the guides, one Markdown file each |
 | `learn/architects/` | `/learn/architects/` | the cases and the review sheets, as finished HTML pages |
 | `learn/assets/` | `/learn/assets/` | pictures, downloads and the card for link previews |
@@ -70,6 +70,23 @@ python3 scripts/evidence.py <sample-models>/integrated/vio/vio.trig
 `learn/card.svg` is the source of `learn/assets/card.png`, the picture in link previews. Render it at 1200 by 630 pixels
 with the fonts Sora and IBM Plex.
 
+## Change the look
+
+`home/site.css` holds what every page shares: the fonts, the colours, the header with the menu, and the footer. A
+page loads it before its own styles. Those are `learn/learn.css` for the guides, `learn/architects/assets/guide.css`
+for the cases and the review sheets, and the `<style>` in the head of the home page and of `404.html`.
+
+No template makes the finished pages, so the header is written out in 16 files: `home/index.html`, `home/404.html`,
+`learn/_includes/page.njk` and the 13 pages of `learn/architects/`. Change it in all of them. `npm test` fails when
+one differs. Two things may differ: only the home page has the menu "Technical" in it, and a page for architects
+marks the entry "For architects". The links at the top of the footer of a guide or a case are written out in the
+same way, in 14 files, and `npm test` compares them too.
+
+The site serves its fonts itself, from `home/fonts/`, so that no page asks another site for them. IBM Plex Sans and
+IBM Plex Mono are files that IBM publishes on npm, in the folder `fonts/split/woff2/` of `@ibm/plex-sans-variable`
+1.0.0, `@ibm/plex-sans` 2.0.0 and `@ibm/plex-mono` 2.5.0. Only their names are changed. Keep them as they are: under
+their licence a changed copy may not carry the name Plex. Sora is the Latin part that Google Fonts serves.
+
 ## Search engines and AI agents
 
 The build takes what they read from the pages, so nobody has to write or update it.
@@ -83,8 +100,7 @@ The build takes what they read from the pages, so nobody has to write or update 
 Three things in `home/` are written by hand: the head of the home page, `robots.txt`, and `404.html`, which the server
 shows for an address it does not know. `npm test` checks that all of this agrees with the pages.
 
-`404.html` repeats the logo, the fonts and the colours of the home page in its own file. A change to the look of the
-home page is made in both files.
+`404.html` names every file from the root, such as `/site.css`, because the server shows it at any address.
 
 ## Release
 
@@ -102,5 +118,8 @@ The code is licensed under the [Apache License 2.0](LICENSE). The guides, the ca
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Those that use VIO Group are adapted from a sample model with
 another licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and keep it. The last lines of a page
 say which one applies.
+
+The fonts in `home/fonts/` are Sora and IBM Plex. Both are licensed under the SIL Open Font License 1.1, and each
+has the text of its licence in that folder.
 
 ArchiMate and TOGAF are registered trademarks of The Open Group, which has not reviewed or endorsed this site.
