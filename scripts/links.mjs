@@ -19,8 +19,8 @@ function files(folder) {
 
 const plain = text => text.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#39;", "'");
 for (const file of files(root)) {
-  // The addresses in the head describe the page itself. The fonts of the home page have to answer too.
-  const html = readFileSync(file, "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/<link rel="(?:canonical|preconnect)"[^>]*>/g, "");
+  // The address in the head describes the page itself.
+  const html = readFileSync(file, "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/<link rel="canonical"[^>]*>/g, "");
   for (const [, inPage, inText] of html.matchAll(/href="(https?:[^"]*)"|\]\((https?:[^)]*)\)/g)) {
     const address = plain(inPage || inText);
     if (address.startsWith("https://linked.archi/")) continue;

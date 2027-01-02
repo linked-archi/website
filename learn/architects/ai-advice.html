@@ -6,21 +6,34 @@
   <title>How to check AI-generated architecture advice · Linked.Archi</title>
   <meta name="description" content="Check an AI recommendation against two architecture decisions and turn it into advice a programme lead can verify.">
   <link rel="icon" href="assets/linked-archi.png">
+  <link rel="preload" href="../../fonts/ibm-plex-sans-var-roman-latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="assets/guide.css">
 </head>
 <body class="article">
 <a class="skip" href="#content">Skip to content</a>
-<header class="mast">
-  <div class="wrap mast-in">
-    <a class="brand" href="https://linked.archi/" aria-label="Linked.Archi, home page"><img width="34" height="32" src="assets/linked-archi.png" alt="">Linked.Archi</a>
-    <nav aria-label="For architects"><a href="../index.html#library">Guides</a>
-      <a href="getting-started.html">Getting started</a>
-      <a href="index.html#articles" aria-current="true">Articles</a>
-      <a href="model.html">Try the model</a>
-      <a href="worksheet.html">Review sheet</a>
+<header class="site-head">
+  <div class="wrap nav-in">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(210,180)"><line x1="6" y1="-154" x2="-171" y2="153" stroke="#00baa3" stroke-width="18" stroke-linecap="round"/><line x1="-171" y1="153" x2="-70" y2="153" stroke="#00baa3" stroke-width="13" stroke-linecap="round"/><line x1="-70" y1="153" x2="50" y2="-52" stroke="#d55342" stroke-width="18" stroke-linecap="round"/><line x1="50" y1="-52" x2="171" y2="153" stroke="#d55342" stroke-width="13" stroke-linecap="round"/><line x1="171" y1="153" x2="37" y2="154" stroke="#efc945" stroke-width="13" stroke-linecap="round"/><circle cx="6" cy="-154" r="26" fill="#00baa3"/><circle cx="50" cy="-52" r="26" fill="#d55342"/><circle cx="171" cy="153" r="26" fill="#efc945"/><circle cx="-171" cy="153" r="26" fill="none" stroke="#00baa3" stroke-width="11"/><circle cx="-70" cy="153" r="26" fill="none" stroke="#d55342" stroke-width="11"/><circle cx="37" cy="154" r="26" fill="none" stroke="#efc945" stroke-width="11"/></g></svg> Linked.Archi
+    </a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks" onclick="var n=document.getElementById('navlinks');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"></button>
+    <nav class="nav-links" id="navlinks" aria-label="Main">
+      <a href="/learn/" aria-current="true">For architects</a>
+      <a href="https://app.linked.archi/la-gram/">la-gram</a>
+      <a class="nav-cta" href="/learn/architects/getting-started.html">Get started</a>
     </nav>
   </div>
 </header>
+<nav class="site-sections" aria-label="For architects">
+  <div class="wrap">
+    <a href="/learn/#library">Guides</a>
+    <a href="/learn/architects/#articles" aria-current="true">Case studies</a>
+    <a href="/learn/architects/model.html">Try the model</a>
+    <a href="/learn/architects/worksheet.html">Review sheet</a>
+  </div>
+</nav>
 <main id="content">
 <article class="wrap read">
   <header>
@@ -71,10 +84,19 @@
   </div>
 </article>
 </main>
-<footer class="site-footer">
-  <div class="wrap foot-in">
-    <a class="brand" href="index.html"><img width="25" height="23" src="assets/linked-archi.png" alt="">Linked.Archi</a>
-    <span>Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="/">Linked.Archi</a>
+      <nav aria-label="Footer">
+        <a href="/learn/">Guides</a>
+        <a href="/learn/architects/#articles">Case studies</a>
+        <a href="/learn/architects/getting-started.html">Get started</a>
+        <a href="https://app.linked.archi/la-gram/">la-gram</a>
+      </nav>
+    </div>
+    <p class="credit">Adapted from the fictional <a href="https://github.com/linked-archi/sample-models/tree/main/integrated/vio">VIO Group</a> by Linked.Archi · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    <p class="foot-bottom">Linked.Archi — open source, standards-based.</p>
   </div>
 </footer>
 </body>

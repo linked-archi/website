@@ -155,6 +155,12 @@ export default function (config) {
         pages.push(page);
       }
     }
+    // No template makes the home page and the page for a wrong address, so the address of their style sheet gets
+    // its version here.
+    for (const name of ["index.html", "404.html"]) {
+      const file = path.join(dir.output, name);
+      writeFileSync(file, withVersions(readFileSync(file, "utf8"), dir.output));
+    }
     writeFileSync(path.join(dir.output, "sitemap.xml"), sitemap(pages));
   });
 
