@@ -83,6 +83,9 @@ The build takes what they read from the pages, so nobody has to write or update 
 Three things in `home/` are written by hand: the head of the home page, `robots.txt`, and `404.html`, which the server
 shows for an address it does not know. `npm test` checks that all of this agrees with the pages.
 
+`404.html` repeats the logo, the fonts and the colours of the home page in its own file. A change to the look of the
+home page is made in both files.
+
 ## Release
 
 1. Check that the workflow **Site** has passed for the commit on `main`.
